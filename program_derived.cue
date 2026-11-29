@@ -18,18 +18,8 @@ code: surface: screens: {
 			{table: "place_suggestion", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
 			{table: "offline_bundle", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
 			{table: "place_suggestion", kind: "live", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: ["id"]},
-			{table: "planner_state", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
-			{table: "route_slot", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
-			{table: "place_suggestion", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
 			{table: "route_slot", kind: "live", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: ["slot_index"]},
-			{table: "device", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
-			{table: "planner_state", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
-			{table: "route_slot", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
-			{table: "route_answer", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
 			{table: "offline_bundle", kind: "live", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: ["id"]},
-			{table: "planner_state", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
-			{table: "route_slot", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
-			{table: "offline_bundle", kind: "reads", nested: true, lists: [], route: "whole", clauses: [], embeds: [], orders: []},
 		]
 		writes: [
 			{table: "device", op: "reduce"},
