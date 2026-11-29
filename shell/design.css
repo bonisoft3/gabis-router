@@ -257,7 +257,8 @@ body { margin: 0; font: var(--shell-font, 1rem/1.5 system-ui, sans-serif);
   flex: none; white-space: nowrap;
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 24px; min-width: 24px; }
-/* None posture (`shell.nav: "none"`): no shell navigation strip is mounted. */
+/* None posture (`shell.nav: "none"`): no shell navigation strip is mounted,
+   but one holding Privacy choices alone where the consent bar asks. */
 body > nav .shell-me [hidden] { display: none; }
 :where(body > nav .shell-me) { position: relative; }
 @media (min-width: 640px) {

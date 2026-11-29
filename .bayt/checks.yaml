@@ -92,7 +92,8 @@ say:
             "gabis-router.bonisoft3.com"] }) ...(if ('SAY_RELEASE_ARGS_SSR_ORIGIN' in $env) {
             ['--ssr-origin' $env.SAY_RELEASE_ARGS_SSR_ORIGIN] } else { [] }) ...(if
             ('SAY_RELEASE_ARGS_NAME' in $env) { ['--name' $env.SAY_RELEASE_ARGS_NAME] } else {
-            ["--name" "gabis-router"] })
+            ["--name" "gabis-router"] }) ...(if ('SAY_RELEASE_ARGS_CONVERSIONS' in $env) {
+            ['--conversions' $env.SAY_RELEASE_ARGS_CONVERSIONS] } else { [] })
         - do: >-
             if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | is-empty) { release --skip=validate
             --clean } else { release --snapshot --skip=validate --clean }
@@ -186,9 +187,10 @@ say:
             $env) { [$'--default-domain=($env.SAY_VERIFY_ARGS_DOMAIN)'] } else {
             ["--default-domain=gabis-router.bonisoft3.com"] }) ...(if ('SAY_VERIFY_ARGS_NAME' in $env) {
             [$'--name=($env.SAY_VERIFY_ARGS_NAME)'] } else { ["--name=gabis-router"] }) ...(if
-            ($env.SAY_VERIFY_ARGS_TARGET? | is-empty) { [] } else { ['--target',
-            $env.SAY_VERIFY_ARGS_TARGET] }) ...(if ($env.SAY_VERIFY_ARGS_TIER? | is-empty) { [] } else {
-            ['--tier', $env.SAY_VERIFY_ARGS_TIER] }) ...(if ($env.SAY_VERIFY_ARGS_HEADLESS? |
-            is-empty) { [] } else { ['--headless', $env.SAY_VERIFY_ARGS_HEADLESS] }) ...(if
-            ($env.SAY_VERIFY_ARGS_SESSION? | is-empty) { [] } else { ['--session',
-            $env.SAY_VERIFY_ARGS_SESSION] })
+            ('SAY_VERIFY_ARGS_CONVERSIONS' in $env) {
+            [$'--conversions=($env.SAY_VERIFY_ARGS_CONVERSIONS)'] } else { [] }) ...(if ($env.SAY_VERIFY_ARGS_TARGET? | is-empty) {
+            [] } else { ['--target', $env.SAY_VERIFY_ARGS_TARGET] }) ...(if
+            ($env.SAY_VERIFY_ARGS_TIER? | is-empty) { [] } else { ['--tier', $env.SAY_VERIFY_ARGS_TIER] })
+            ...(if ($env.SAY_VERIFY_ARGS_HEADLESS? | is-empty) { [] } else { ['--headless',
+            $env.SAY_VERIFY_ARGS_HEADLESS] }) ...(if ($env.SAY_VERIFY_ARGS_SESSION? | is-empty) {
+            [] } else { ['--session', $env.SAY_VERIFY_ARGS_SESSION] })
