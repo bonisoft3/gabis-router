@@ -138,94 +138,94 @@ url = "https://github.com/bonisoft3/mecha/releases/download/v0.36.2/mecha-window
 url_api = "https://api.github.com/repos/bonisoft3/mecha/releases/assets/806245239"
 
 [[tools."github:bonisoft3/omnishell"]]
-version = "0.38.0"
+version = "0.38.1"
 backend = "github:bonisoft3/omnishell"
-specifiers = ["0.38.0"]
+specifiers = ["0.38.1"]
 
 [tools."github:bonisoft3/omnishell"."platforms.linux-arm64"]
-checksum = "sha256:7508dffe2f1f52b00c6fca6e11bd4738945f968607fd13215f56684ab18ec72c"
-url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.0/omnishell-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806277492"
+checksum = "sha256:2a162c71eb74a5c7b6674f7fb0c4839659f944a5bded316095c48e143d6cad42"
+url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.1/omnishell-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806560007"
 
 [tools."github:bonisoft3/omnishell"."platforms.linux-arm64-musl"]
-checksum = "sha256:7508dffe2f1f52b00c6fca6e11bd4738945f968607fd13215f56684ab18ec72c"
-url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.0/omnishell-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806277492"
+checksum = "sha256:2a162c71eb74a5c7b6674f7fb0c4839659f944a5bded316095c48e143d6cad42"
+url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.1/omnishell-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806560007"
 
 [tools."github:bonisoft3/omnishell"."platforms.linux-x64"]
-checksum = "sha256:7508dffe2f1f52b00c6fca6e11bd4738945f968607fd13215f56684ab18ec72c"
-url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.0/omnishell-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806277490"
+checksum = "sha256:2a162c71eb74a5c7b6674f7fb0c4839659f944a5bded316095c48e143d6cad42"
+url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.1/omnishell-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806559997"
 
 [tools."github:bonisoft3/omnishell"."platforms.linux-x64-musl"]
-checksum = "sha256:7508dffe2f1f52b00c6fca6e11bd4738945f968607fd13215f56684ab18ec72c"
-url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.0/omnishell-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806277490"
+checksum = "sha256:2a162c71eb74a5c7b6674f7fb0c4839659f944a5bded316095c48e143d6cad42"
+url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.1/omnishell-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806559997"
 
 [tools."github:bonisoft3/omnishell"."platforms.macos-arm64"]
-checksum = "sha256:7508dffe2f1f52b00c6fca6e11bd4738945f968607fd13215f56684ab18ec72c"
-url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.0/omnishell-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806277495"
+checksum = "sha256:2a162c71eb74a5c7b6674f7fb0c4839659f944a5bded316095c48e143d6cad42"
+url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.1/omnishell-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806560001"
 
 [tools."github:bonisoft3/omnishell"."platforms.macos-x64"]
-checksum = "sha256:7508dffe2f1f52b00c6fca6e11bd4738945f968607fd13215f56684ab18ec72c"
-url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.0/omnishell-macos-x64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806277494"
+checksum = "sha256:2a162c71eb74a5c7b6674f7fb0c4839659f944a5bded316095c48e143d6cad42"
+url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.1/omnishell-macos-x64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806560006"
 
 [tools."github:bonisoft3/omnishell"."platforms.windows-arm64"]
-checksum = "sha256:7508dffe2f1f52b00c6fca6e11bd4738945f968607fd13215f56684ab18ec72c"
-url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.0/omnishell-windows-arm64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806277493"
+checksum = "sha256:2a162c71eb74a5c7b6674f7fb0c4839659f944a5bded316095c48e143d6cad42"
+url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.1/omnishell-windows-arm64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806560005"
 
 [tools."github:bonisoft3/omnishell"."platforms.windows-x64"]
-checksum = "sha256:7508dffe2f1f52b00c6fca6e11bd4738945f968607fd13215f56684ab18ec72c"
-url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.0/omnishell-windows-x64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806277497"
+checksum = "sha256:2a162c71eb74a5c7b6674f7fb0c4839659f944a5bded316095c48e143d6cad42"
+url = "https://github.com/bonisoft3/omnishell/releases/download/v0.38.1/omnishell-windows-x64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/omnishell/releases/assets/806560000"
 
 [[tools."github:bonisoft3/pronto"]]
-version = "1.19.0"
+version = "1.19.2"
 backend = "github:bonisoft3/pronto"
-specifiers = ["1.19.0"]
+specifiers = ["1.19.2"]
 
 [tools."github:bonisoft3/pronto"."platforms.linux-arm64"]
-checksum = "sha256:539e4eff1d451c68ae5eba9aedf6d6a7e2ea8ff2d4e4e29d895b357dd2b020f1"
-url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.0/pronto-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806411285"
+checksum = "sha256:a4128e93f84086e7c2dbfdd839fbd7312b085cf012d8c09d15e03c4d46129df6"
+url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.2/pronto-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806623693"
 
 [tools."github:bonisoft3/pronto"."platforms.linux-arm64-musl"]
-checksum = "sha256:539e4eff1d451c68ae5eba9aedf6d6a7e2ea8ff2d4e4e29d895b357dd2b020f1"
-url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.0/pronto-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806411285"
+checksum = "sha256:a4128e93f84086e7c2dbfdd839fbd7312b085cf012d8c09d15e03c4d46129df6"
+url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.2/pronto-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806623693"
 
 [tools."github:bonisoft3/pronto"."platforms.linux-x64"]
-checksum = "sha256:539e4eff1d451c68ae5eba9aedf6d6a7e2ea8ff2d4e4e29d895b357dd2b020f1"
-url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.0/pronto-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806411278"
+checksum = "sha256:a4128e93f84086e7c2dbfdd839fbd7312b085cf012d8c09d15e03c4d46129df6"
+url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.2/pronto-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806623684"
 
 [tools."github:bonisoft3/pronto"."platforms.linux-x64-musl"]
-checksum = "sha256:539e4eff1d451c68ae5eba9aedf6d6a7e2ea8ff2d4e4e29d895b357dd2b020f1"
-url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.0/pronto-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806411278"
+checksum = "sha256:a4128e93f84086e7c2dbfdd839fbd7312b085cf012d8c09d15e03c4d46129df6"
+url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.2/pronto-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806623684"
 
 [tools."github:bonisoft3/pronto"."platforms.macos-arm64"]
-checksum = "sha256:539e4eff1d451c68ae5eba9aedf6d6a7e2ea8ff2d4e4e29d895b357dd2b020f1"
-url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.0/pronto-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806411277"
+checksum = "sha256:a4128e93f84086e7c2dbfdd839fbd7312b085cf012d8c09d15e03c4d46129df6"
+url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.2/pronto-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806623691"
 
 [tools."github:bonisoft3/pronto"."platforms.macos-x64"]
-checksum = "sha256:539e4eff1d451c68ae5eba9aedf6d6a7e2ea8ff2d4e4e29d895b357dd2b020f1"
-url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.0/pronto-macos-x64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806411275"
+checksum = "sha256:a4128e93f84086e7c2dbfdd839fbd7312b085cf012d8c09d15e03c4d46129df6"
+url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.2/pronto-macos-x64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806623678"
 
 [tools."github:bonisoft3/pronto"."platforms.windows-arm64"]
-checksum = "sha256:539e4eff1d451c68ae5eba9aedf6d6a7e2ea8ff2d4e4e29d895b357dd2b020f1"
-url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.0/pronto-windows-arm64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806411279"
+checksum = "sha256:a4128e93f84086e7c2dbfdd839fbd7312b085cf012d8c09d15e03c4d46129df6"
+url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.2/pronto-windows-arm64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806623689"
 
 [tools."github:bonisoft3/pronto"."platforms.windows-x64"]
-checksum = "sha256:539e4eff1d451c68ae5eba9aedf6d6a7e2ea8ff2d4e4e29d895b357dd2b020f1"
-url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.0/pronto-windows-x64.tar.gz"
-url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806411276"
+checksum = "sha256:a4128e93f84086e7c2dbfdd839fbd7312b085cf012d8c09d15e03c4d46129df6"
+url = "https://github.com/bonisoft3/pronto/releases/download/v1.19.2/pronto-windows-x64.tar.gz"
+url_api = "https://api.github.com/repos/bonisoft3/pronto/releases/assets/806623680"
 
 [[tools."github:bonisoft3/sayt"]]
 version = "0.49.2"
