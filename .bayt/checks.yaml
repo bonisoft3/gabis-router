@@ -111,7 +111,7 @@ say:
             ['--keep-jwt-secret'] }) }
         platform: cloudflare
   self:
-    version: v0.49.3
+    version: v0.49.4
   doctor:
     do: >-
       use tools.nu [run-mise]; run-mise exec -- cue version; run-mise exec -- deno
