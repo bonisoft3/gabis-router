@@ -66,10 +66,11 @@ say:
         - do: >-
             use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto |
             str trim); let files = do { cd $pronto; [ ...(glob --no-dir --exclude [*_test.ts
-            *.test.ts mecha-fixtures.ts refresh-portable-types.ts mecha-xstate-entry.ts
-            mecha-xstate-bundle.ts cortex-conformance.ts access-test-fixture.ts
-            mecha-snapshot-fixture.ts bundle/mecha-edge-fixture.ts] '*.ts') ...(glob --no-dir 'scales/*.ts') ]
-            }; run-mise exec -- deno check --config ($pronto | path join deno.json) ...$files
+            *.test.ts mecha-fixtures.ts effects-fixtures.ts refresh-portable-types.ts
+            mecha-xstate-entry.ts mecha-xstate-bundle.ts cortex-conformance.ts
+            access-test-fixture.ts mecha-snapshot-fixture.ts bundle/mecha-edge-fixture.ts] '*.ts') ...(glob
+            --no-dir 'scales/*.ts') ] }; run-mise exec -- deno check --config ($pronto | path join
+            deno.json) ...$files
       proto:
         cmds:
         - do: >-
@@ -92,26 +93,63 @@ say:
             "gabis-router.bonisoft3.com"] }) ...(if ('SAY_RELEASE_ARGS_SSR_ORIGIN' in $env) {
             ['--ssr-origin' $env.SAY_RELEASE_ARGS_SSR_ORIGIN] } else { [] }) ...(if
             ('SAY_RELEASE_ARGS_NAME' in $env) { ['--name' $env.SAY_RELEASE_ARGS_NAME] } else {
-            ["--name" "gabis-router"] }) ...(if ('SAY_RELEASE_ARGS_CONVERSIONS' in $env) {
-            ['--conversions' $env.SAY_RELEASE_ARGS_CONVERSIONS] } else { [] })
+            ["--name" "gabis-router"] }) ...(if ('PRONTO_DEPLOYMENT' in $env) { ['--deployment'
+            $env.PRONTO_DEPLOYMENT] } else { [] })
         - do: >-
-            if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | is-empty) { release --skip=validate
-            --clean } else { release --snapshot --skip=validate --clean }
+            if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] { release
+            --skip=validate --clean } else { release --snapshot --skip=validate --clean }
           use: ./release.nu
         - do: >-
-            if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | is-empty) { use tools.nu [run-mise]; let
-            pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec --
-            deno run -A --config ($pronto | path join bundle deno.json) ($pronto | path join
-            bundle publish-edge.ts) dist/cloudflare --mecha (run-mise where
-            github:bonisoft3/mecha | str trim) ...(if ($env.SAY_RELEASE_ARGS_RESET? | is-empty) { [] } else {
-            ['--reset'] }) ...(if ($env.SAY_RELEASE_ARGS_TEMPORARY? | is-empty) { [] } else {
-            ['--temporary'] }) ...(if ($env.SAY_RELEASE_ARGS_PREVIOUS_ARCHIVE? | is-empty) {
-            [] } else { ['--previous-archive' $env.SAY_RELEASE_ARGS_PREVIOUS_ARCHIVE] })
-            ...(if ($env.SAY_RELEASE_ARGS_KEEP_JWT_SECRET? | is-empty) { [] } else {
-            ['--keep-jwt-secret'] }) }
+            if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] { use
+            tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str
+            trim); run-mise exec -- deno run -A --config ($pronto | path join bundle deno.json)
+            ($pronto | path join bundle publish-edge.ts) dist/cloudflare --mecha (run-mise
+            where github:bonisoft3/mecha | str trim) ...(if ($env.SAY_RELEASE_ARGS_RESET? |
+            is-empty) { [] } else { ['--reset'] }) ...(if ($env.SAY_RELEASE_ARGS_TEMPORARY? |
+            is-empty) { [] } else { ['--temporary'] }) ...(if
+            ($env.SAY_RELEASE_ARGS_PREVIOUS_ARCHIVE? | is-empty) { [] } else { ['--previous-archive'
+            $env.SAY_RELEASE_ARGS_PREVIOUS_ARCHIVE] }) ...(if ($env.SAY_RELEASE_ARGS_KEEP_JWT_SECRET? | is-empty) { []
+            } else { ['--keep-jwt-secret'] }) }
         platform: cloudflare
+      deployment-cloudflare:
+        platform: cloudflare
+        cmds:
+        - do: >-
+            load-env
+            {"PRONTO_DEPLOYMENT":"cloudflare","SAY_RELEASE_ARGS_NAME":"gabis-router"}; use tools.nu [run-mise]; let pronto = (run-mise where
+            github:bonisoft3/pronto | str trim); let data = if ($env.SAY_RELEASE_ARGS_FROM? | is-not-empty) {
+            ['--from' $env.SAY_RELEASE_ARGS_FROM] } else { [] }; run-mise exec -- deno run -A
+            --config ($pronto | path join bundle deno.json) ($pronto | path join bundle edge.ts)
+            . --omnishell (run-mise where github:bonisoft3/omnishell | str trim) --mecha
+            (run-mise where github:bonisoft3/mecha | str trim) --out dist/cloudflare ...$data
+            --ice-servers '[{"urls":"stun:stun.cloudflare.com:3478"}]' ...(if
+            ('SAY_RELEASE_ARGS_DOMAIN' in $env) { ['--domain' $env.SAY_RELEASE_ARGS_DOMAIN] } else {
+            ["--domain" "gabis-router.bonisoft3.com"] }) ...(if ('SAY_RELEASE_ARGS_SSR_ORIGIN' in $env)
+            { ['--ssr-origin' $env.SAY_RELEASE_ARGS_SSR_ORIGIN] } else { [] }) ...(if
+            ('SAY_RELEASE_ARGS_NAME' in $env) { ['--name' $env.SAY_RELEASE_ARGS_NAME] } else {
+            ["--name" "gabis-router"] }) ...(if ('PRONTO_DEPLOYMENT' in $env) { ['--deployment'
+            $env.PRONTO_DEPLOYMENT] } else { [] })
+        - do: >-
+            load-env
+            {"PRONTO_DEPLOYMENT":"cloudflare","SAY_RELEASE_ARGS_NAME":"gabis-router"}; if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] {
+            release --skip=validate --clean } else { release --snapshot --skip=validate --clean }
+          use: ./release.nu
+        - do: >-
+            load-env
+            {"PRONTO_DEPLOYMENT":"cloudflare","SAY_RELEASE_ARGS_NAME":"gabis-router"}; if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] { use
+            tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str
+            trim); run-mise exec -- deno run -A --config ($pronto | path join bundle
+            deno.json) ($pronto | path join bundle publish-edge.ts) dist/cloudflare --mecha (run-mise
+            where github:bonisoft3/mecha | str trim) ...(if ($env.SAY_RELEASE_ARGS_RESET? |
+            is-empty) { [] } else { ['--reset'] }) ...(if ($env.SAY_RELEASE_ARGS_TEMPORARY? |
+            is-empty) { [] } else { ['--temporary'] }) ...(if
+            ($env.SAY_RELEASE_ARGS_PREVIOUS_ARCHIVE? | is-empty) { [] } else { ['--previous-archive'
+            $env.SAY_RELEASE_ARGS_PREVIOUS_ARCHIVE] }) ...(if ($env.SAY_RELEASE_ARGS_KEEP_JWT_SECRET? | is-empty) {
+            [] } else { ['--keep-jwt-secret'] }) }
+        priority: -1
+        stop: true
   self:
-    version: v0.49.4
+    version: v0.49.7
   doctor:
     do: >-
       use tools.nu [run-mise]; run-mise exec -- cue version; run-mise exec -- deno
@@ -190,10 +228,31 @@ say:
             $env) { [$'--default-domain=($env.SAY_VERIFY_ARGS_DOMAIN)'] } else {
             ["--default-domain=gabis-router.bonisoft3.com"] }) ...(if ('SAY_VERIFY_ARGS_NAME' in $env) {
             [$'--name=($env.SAY_VERIFY_ARGS_NAME)'] } else { ["--name=gabis-router"] }) ...(if
-            ('SAY_VERIFY_ARGS_CONVERSIONS' in $env) {
-            [$'--conversions=($env.SAY_VERIFY_ARGS_CONVERSIONS)'] } else { [] }) ...(if ($env.SAY_VERIFY_ARGS_TARGET? | is-empty) {
-            [] } else { ['--target', $env.SAY_VERIFY_ARGS_TARGET] }) ...(if
-            ($env.SAY_VERIFY_ARGS_TIER? | is-empty) { [] } else { ['--tier', $env.SAY_VERIFY_ARGS_TIER] })
-            ...(if ($env.SAY_VERIFY_ARGS_HEADLESS? | is-empty) { [] } else { ['--headless',
-            $env.SAY_VERIFY_ARGS_HEADLESS] }) ...(if ($env.SAY_VERIFY_ARGS_SESSION? | is-empty) {
-            [] } else { ['--session', $env.SAY_VERIFY_ARGS_SESSION] })
+            ('PRONTO_DEPLOYMENT' in $env) { [$'--deployment=($env.PRONTO_DEPLOYMENT)'] } else
+            { [] }) ...(if ($env.SAY_VERIFY_ARGS_TARGET? | is-empty) { [] } else {
+            ['--target', $env.SAY_VERIFY_ARGS_TARGET] }) ...(if ($env.SAY_VERIFY_ARGS_TIER? | is-empty)
+            { [] } else { ['--tier', $env.SAY_VERIFY_ARGS_TIER] }) ...(if
+            ($env.SAY_VERIFY_ARGS_HEADLESS? | is-empty) { [] } else { ['--headless',
+            $env.SAY_VERIFY_ARGS_HEADLESS] }) ...(if ($env.SAY_VERIFY_ARGS_SESSION? | is-empty) { [] } else {
+            ['--session', $env.SAY_VERIFY_ARGS_SESSION] })
+      deployment-cloudflare:
+        platform: cloudflare
+        cmds:
+        - do: >-
+            load-env
+            {"PRONTO_DEPLOYMENT":"cloudflare","SAY_VERIFY_ARGS_NAME":"gabis-router"}; use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto
+            | str trim); run-mise exec -- deno run -A --config ($pronto | path join
+            deno.json) ($pronto | path join verify verify.ts) . --platform cloudflare --mecha
+            (run-mise where github:bonisoft3/mecha | str trim) ...(if ('SAY_VERIFY_ARGS_DOMAIN' in
+            $env) { [$'--default-domain=($env.SAY_VERIFY_ARGS_DOMAIN)'] } else {
+            ["--default-domain=gabis-router.bonisoft3.com"] }) ...(if ('SAY_VERIFY_ARGS_NAME' in $env) {
+            [$'--name=($env.SAY_VERIFY_ARGS_NAME)'] } else { ["--name=gabis-router"] }) ...(if
+            ('PRONTO_DEPLOYMENT' in $env) { [$'--deployment=($env.PRONTO_DEPLOYMENT)'] }
+            else { [] }) ...(if ($env.SAY_VERIFY_ARGS_TARGET? | is-empty) { [] } else {
+            ['--target', $env.SAY_VERIFY_ARGS_TARGET] }) ...(if ($env.SAY_VERIFY_ARGS_TIER? |
+            is-empty) { [] } else { ['--tier', $env.SAY_VERIFY_ARGS_TIER] }) ...(if
+            ($env.SAY_VERIFY_ARGS_HEADLESS? | is-empty) { [] } else { ['--headless',
+            $env.SAY_VERIFY_ARGS_HEADLESS] }) ...(if ($env.SAY_VERIFY_ARGS_SESSION? | is-empty) { [] } else {
+            ['--session', $env.SAY_VERIFY_ARGS_SESSION] })
+        priority: -1
+        stop: true

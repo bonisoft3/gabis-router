@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         gabis-router-build: service:gabis-router-build
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.test
       target: test
       tags:
@@ -22,7 +22,7 @@ services:
         gabis-router-build_bayt: service:gabis-router-build_bayt
         gabis-router-generate_bayt: service:gabis-router-generate_bayt
         gabis-router-setup_bayt: service:gabis-router-setup_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.test
       target: test_bayt
       args:
@@ -37,7 +37,7 @@ services:
         gabis-router-build_srcs: service:gabis-router-build_srcs
         gabis-router-generate_srcs: service:gabis-router-generate_srcs
         gabis-router-setup_srcs: service:gabis-router-setup_srcs
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.test
       target: test_srcs
       args:

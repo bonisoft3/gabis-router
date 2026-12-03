@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         gabis-router-served-source: service:gabis-router-served-source
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.served
       target: served
       tags:
@@ -23,7 +23,7 @@ services:
     build:
       additional_contexts:
         gabis-router-served-source_bayt: service:gabis-router-served-source_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.served
       target: served_bayt
       args:

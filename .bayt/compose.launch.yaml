@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         gabis-router-caddy: service:gabis-router-caddy
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch
       tags:
@@ -36,7 +36,7 @@ services:
       additional_contexts:
         gabis-router-build_bayt: service:gabis-router-build_bayt
         gabis-router-caddy_bayt: service:gabis-router-caddy_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch_bayt
       args:

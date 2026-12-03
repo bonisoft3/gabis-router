@@ -1,0 +1,12 @@
+{
+  "deployments": {
+    "dev": {
+      "tier": "dev",
+      "target": "compose"
+    },
+    "cloudflare": {
+      "tier": "production",
+      "target": "cloudflare"
+    }
+  }
+}
