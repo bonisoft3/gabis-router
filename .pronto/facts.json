@@ -35,9 +35,9 @@
     {"path":"acceptance.md","sha256":"4dff9db716dd62d57a4ee6c5e093e02bfae984400400c28acdb241467bb75403","derived":false},
     {"path":".pronto/cel.json","sha256":"afab263fefc19e057170a1346b88367de383f339e2c26b04b97ee5e6b8beb576","derived":true},
     {"path":"program_cel.cue","sha256":"cd490a1bb254d1f4f5fc4917e89716af09c170119e27bc4d2d870c8fcff3a4cc","derived":true},
-    {"path":"program_derived.cue","sha256":"65c6b17e4e48debc00cf2a26835595f4859d2523dfc72e7c61b1af3043f264bc","derived":true},
+    {"path":"program_derived.cue","sha256":"f44c196d3902b5948eb14bb07fb42ae374c2f86f0285ce8513e359fa60ae4b71","derived":true},
     {"path":"shell/screens/router.css","sha256":"6bda5c5dfa29cf34f101ddfea4cf341941cb2fc3ebc8432488a3271465bced7b","derived":false},
-    {"path":"shell/design.css","sha256":"ba602cd03dfb4d5b66cf39eb949fe80a801626df0487c6810e72cfc205e502b3","derived":true}
+    {"path":"shell/design.css","sha256":"ea0cb08a72f71eb2f6b1779fe92645e68191915ef434dde94e82bf9f0cec7648","derived":true}
   ],
   "cel_ir": [
     {"cel":"this == 'device'"},

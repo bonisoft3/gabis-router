@@ -41,6 +41,7 @@ code: surface: screens: {
 			{table: "planner_state", field: "share_status", writes: []},
 			{table: "planner_state", field: "search_step", writes: []},
 		]
+		controls: []
 		files: {handlers: ["shell/handlers/is_key.js", "shell/handlers/map_action.js", "shell/handlers/place_found.js", "shell/handlers/planner_action.js", "shell/handlers/route_answered.js", "shell/handlers/search_submitted.js"], adapters: []}
 	}
 }
