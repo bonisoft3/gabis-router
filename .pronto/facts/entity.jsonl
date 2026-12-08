@@ -1,0 +1,7 @@
+{"name":"Device","table":"device","durability":"device"}
+{"name":"PlannerState","table":"planner_state","durability":"tab"}
+{"name":"RouteSlot","table":"route_slot","durability":"tab"}
+{"name":"RouteAnswer","table":"route_answer","durability":"tab"}
+{"name":"PlaceAnswer","table":"place_answer","durability":"tab"}
+{"name":"PlaceSuggestion","table":"place_suggestion","durability":"tab"}
+{"name":"OfflineBundle","table":"offline_bundle","durability":"tab"}

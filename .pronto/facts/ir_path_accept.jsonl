@@ -1,0 +1,8 @@
+{"screen":"router","name":"route","accept":"accept-route"}
+{"screen":"router","name":"route","accept":"accept-waypoints"}
+{"screen":"router","name":"route","accept":"accept-compare"}
+{"screen":"router","name":"route","accept":"accept-analytics"}
+{"screen":"router","name":"custom","accept":"accept-profile-editor"}
+{"screen":"router","name":"custom","accept":"accept-avoid-gpx"}
+{"screen":"router","name":"offline","accept":"accept-offline"}
+{"screen":"router","name":"offline","accept":"accept-cortex-ui"}

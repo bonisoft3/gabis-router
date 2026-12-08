@@ -1,0 +1,15 @@
+{"path":"shell/units/brouter/unit.js"}
+{"path":"shell/units/brouter/segments/E0_N50.rd5"}
+{"path":"shell/units/brouter/segments/W5_N50.rd5"}
+{"path":"shell/units/brouter/segments/W50_S25.rd5"}
+{"path":"shell/units/brouter/segments/W5_N55.rd5"}
+{"path":"shell/units/brouter/segments/W5_N60.rd5"}
+{"path":"shell/units/brouter/segments/W10_N50.rd5"}
+{"path":"shell/units/brouter/segments/W10_N55.rd5"}
+{"path":"shell/units/brouter/segments/W15_N50.rd5"}
+{"path":"shell/units/geocoder/unit.js"}
+{"path":"shell/units/router-map/index.html"}
+{"path":"shell/units/router-map/vendor/maplibre-gl.js"}
+{"path":"shell/units/router-map/vendor/maplibre-gl.css"}
+{"path":"shell/units/router-map/vendor/pmtiles.js"}
+{"path":"shell/hatches/gpx-io.js"}

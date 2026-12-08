@@ -1,0 +1,395 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "planner"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "open",
+        "collapsed"
+      ],
+      "name": "drawer",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "none",
+        "custom",
+        "offline",
+        "about"
+      ],
+      "name": "modal",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "surface",
+        "road",
+        "traffic",
+        "noise",
+        "speed",
+        "warnings"
+      ],
+      "name": "breakdown_tab",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "gbrouter",
+        "light",
+        "osm",
+        "cyclosm"
+      ],
+      "name": "basemap",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "off",
+        "on"
+      ],
+      "name": "terrain_3d",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "closed",
+        "open"
+      ],
+      "name": "legend_open",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "idle",
+        "armed"
+      ],
+      "name": "clear_confirm",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "idle",
+        "copied"
+      ],
+      "name": "share_status",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "idle",
+        "open"
+      ],
+      "name": "search_step",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 240
+      },
+      "name": "search_text",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 240
+      },
+      "name": "search_q",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16384
+      },
+      "name": "waypoints_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 64
+      },
+      "name": "waypoint_count",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 8192
+      },
+      "name": "avoids_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 32
+      },
+      "name": "avoid_count",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "enum": [
+        "250",
+        "500",
+        "1000",
+        "2500",
+        "5000"
+      ],
+      "name": "avoid_radius_m",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "enum": [
+        "0",
+        "1",
+        "2"
+      ],
+      "name": "active_slot",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "enum": [
+        "gabis-fast-city",
+        "gabis-safe-road",
+        "gabis-lite-gravel",
+        "fastbike-lowtraffic",
+        "fastbike-verylowtraffic",
+        "fastbike",
+        "gravel",
+        "trekking",
+        "mtb",
+        "shortest",
+        "custom"
+      ],
+      "name": "active_profile",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32768
+      },
+      "name": "custom_brf",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 65536
+      },
+      "name": "request_key",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 131072
+      },
+      "name": "routes_geojson",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 131072
+      },
+      "name": "active_gpx",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 131072
+      },
+      "name": "gpx_import_xml",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": -1,
+        "intMax": 1000
+      },
+      "name": "hover_permille",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "hover_lon",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "hover_lat",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "inspect_lon",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "inspect_lat",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 4096
+      },
+      "name": "inspect_summary",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "center_lat",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "center_lon",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "zoom",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 240
+      },
+      "name": "start_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 240
+      },
+      "name": "end_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "active_distance_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "active_ascent_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "active_descent_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "active_duration_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "active_energy_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 200
+      },
+      "name": "active_warnings_count",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 65536
+      },
+      "name": "active_elevation_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 65536
+      },
+      "name": "active_breakdown_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "offline_seq",
+      "type": "int32",
+      "required": true
+    }
+  ]
+}

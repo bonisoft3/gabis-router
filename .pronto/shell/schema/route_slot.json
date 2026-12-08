@@ -1,0 +1,184 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "slot-0",
+        "slot-1",
+        "slot-2"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "0",
+        "1",
+        "2"
+      ],
+      "name": "slot_index",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "name": "active",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "gabis-fast-city",
+        "gabis-safe-road",
+        "gabis-lite-gravel",
+        "fastbike-lowtraffic",
+        "fastbike-verylowtraffic",
+        "fastbike",
+        "gravel",
+        "trekking",
+        "mtb",
+        "shortest",
+        "custom"
+      ],
+      "name": "profile",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "profile_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "0",
+        "1",
+        "2"
+      ],
+      "name": "alt",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "alt_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "ready",
+        "empty"
+      ],
+      "name": "status",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "distance_m",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "distance_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "ascent_m",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "ascent_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "descent_m",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "descent_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "time_s",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "duration_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "energy_kcal",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "warnings_count",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 65536
+      },
+      "name": "elevation_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 65536
+      },
+      "name": "breakdown_json",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

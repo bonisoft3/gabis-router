@@ -1,0 +1,87 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "search",
+        "address",
+        "reverse"
+      ],
+      "name": "kind",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 2000
+      },
+      "name": "q",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 8
+      },
+      "name": "lang",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 2000
+      },
+      "name": "p0",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 2000
+      },
+      "name": "p1",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 2000
+      },
+      "name": "p2",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 2000
+      },
+      "name": "p3",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 2000
+      },
+      "name": "p4",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "uniques": [
+    {
+      "name": "uq_place_answer_question",
+      "cols": [
+        "kind",
+        "q",
+        "lang"
+      ]
+    }
+  ]
+}

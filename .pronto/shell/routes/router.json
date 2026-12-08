@@ -1,0 +1,34 @@
+{
+  "hatches": [
+    "gpx-io"
+  ],
+  "path": "/",
+  "screen": "router",
+  "nav": {
+    "key": "nav_router",
+    "label": "Gabi's Router",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/is_key.js",
+      "shell/handlers/map_action.js",
+      "shell/handlers/place_found.js",
+      "shell/handlers/planner_action.js",
+      "shell/handlers/route_answered.js",
+      "shell/handlers/search_submitted.js"
+    ],
+    "shared": [],
+    "renderers": [
+      "shell/renderers/elevation-chart.js",
+      "shell/renderers/surface-breakdown.js"
+    ],
+    "html": "shell/screens/router.html",
+    "css": "shell/screens/router.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "planning"
+  ]
+}

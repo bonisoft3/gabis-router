@@ -1,0 +1,37 @@
+{
+  "durability": "device",
+  "fields": [
+    {
+      "enum": [
+        "device"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "auto",
+      "defaulted": true,
+      "enum": [
+        "auto",
+        "light",
+        "dark"
+      ],
+      "name": "theme",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "metric",
+      "defaulted": true,
+      "enum": [
+        "metric",
+        "imperial"
+      ],
+      "name": "units",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

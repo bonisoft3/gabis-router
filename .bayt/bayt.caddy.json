@@ -64,7 +64,7 @@
       "watch": [
         {
           "action": "sync+restart",
-          "path": "../docker/Caddyfile",
+          "path": "../.pronto/docker/Caddyfile",
           "target": "/etc/caddy/Caddyfile"
         },
         {
@@ -94,13 +94,63 @@
         },
         {
           "action": "rebuild",
-          "path": "../shell/shell.yaml",
-          "target": "/srv/shell/shell.yaml"
+          "path": "../.pronto/shell/index.json",
+          "target": "/srv/.pronto/shell/index.json"
         },
         {
           "action": "rebuild",
-          "path": "../shell/shell.json",
-          "target": "/srv/shell/shell.json"
+          "path": "../.pronto/shell/schema/device.json",
+          "target": "/srv/.pronto/shell/schema/device.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/offline_bundle.json",
+          "target": "/srv/.pronto/shell/schema/offline_bundle.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/place_answer.json",
+          "target": "/srv/.pronto/shell/schema/place_answer.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/place_suggestion.json",
+          "target": "/srv/.pronto/shell/schema/place_suggestion.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/planner_state.json",
+          "target": "/srv/.pronto/shell/schema/planner_state.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/route_answer.json",
+          "target": "/srv/.pronto/shell/schema/route_answer.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/route_slot.json",
+          "target": "/srv/.pronto/shell/schema/route_slot.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/router.json",
+          "target": "/srv/.pronto/shell/routes/router.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/offline_bundle.jsonl",
+          "target": "/srv/shell/seed/offline_bundle.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/planner_state.jsonl",
+          "target": "/srv/shell/seed/planner_state.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/route_slot.jsonl",
+          "target": "/srv/shell/seed/route_slot.jsonl"
         },
         {
           "action": "rebuild",
@@ -194,8 +244,18 @@
         },
         {
           "action": "rebuild",
-          "path": "../ir/card.css",
-          "target": "/srv/docs/ir/card.css"
+          "path": "../.pronto/ir/card.css",
+          "target": "/srv/docs/.pronto/ir/card.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/cards.js",
+          "target": "/srv/docs/.pronto/ir/cards.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/cards.json",
+          "target": "/srv/docs/.pronto/ir/cards.json"
         },
         {
           "action": "rebuild",
@@ -209,13 +269,13 @@
         },
         {
           "action": "rebuild",
-          "path": "../ir/neighbourhood-app.svg",
-          "target": "/srv/docs/ir/neighbourhood-app.svg"
+          "path": "../.pronto/ir/neighbourhood-app.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-app.svg"
         },
         {
           "action": "rebuild",
-          "path": "../ir/neighbourhood-router.svg",
-          "target": "/srv/docs/ir/neighbourhood-router.svg"
+          "path": "../.pronto/ir/neighbourhood-router.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-router.svg"
         },
         {
           "action": "rebuild",
@@ -318,7 +378,7 @@
       {
         "from": null,
         "srcs": [
-          "docker/Caddyfile"
+          ".pronto/docker/Caddyfile"
         ],
         "dst": "/etc/caddy/Caddyfile",
         "link": true,
@@ -416,7 +476,7 @@
     "cmd": null
   },
   "entrypoint": {
-    "do": "let origin = ($env.ORIGIN? | default \"\"); let h = ($origin | str replace -r '^https?://' ''); if ($h == $origin) or ($h | is-empty) or ($h !~ '^[A-Za-z0-9.:-]+$') { print -e $\"ORIGIN '($origin)' is no origin: set it to the scheme and host readers reach the door at, as https://app.example\"; exit 1 }; let p = (if ($h | str contains \":\") { $h | split row \":\" | last } else { \"8443\" }); let tls_port = (if (($env.CADDY_TLS_HOST_PORT? | default \"\") != \"\") { $env.CADDY_TLS_HOST_PORT } else { $p }); let work = ($env.BAYT_LOCAL_WORK_DIR? | default $nu.temp-dir); let cdir = ($work | path join $\"caddy-($nu.pid)-(random int 1000..9999)\"); mkdir ($cdir | path join \"data\") ($cdir | path join \"config\"); let env_file = ($cdir | path join \"env\"); let certs = (($env.CADDY_CERT_DIR? | default \".certs\") | path expand | str replace -a (char -u 5c) '/'); let served_dir = ($env.BAYT_LOCAL_SERVED_DIR? | default \"\"); let is_local = (($served_dir != \"\") and (($served_dir | path join \"srv\") | path exists)); let cfg_src = (if $is_local { 'docker/Caddyfile' } else { ($env.CADDY_CONFIG_FILE? | default (if ('docker/Caddyfile' | path exists) { 'docker/Caddyfile' } else { \"/etc/caddy/Caddyfile\" })) }); mut env_lines = [$\"CADDY_TLS_HOST_PORT=($tls_port)\"]; mut extra_env = { XDG_DATA_HOME: ($env.CADDY_DATA_HOME? | default ($cdir | path join \"data\")), XDG_CONFIG_HOME: ($cdir | path join \"config\"), CADDY_TLS_HOST_PORT: $tls_port }; if $is_local { let served_fwd = ($served_dir | path expand | str replace -a (char -u 5c) '/'); let srv_root = $\"($served_fwd)/srv\"; let omni_root = $\"($served_fwd)/omnishell\"; $env_lines = ($env_lines | append [$\"CADDY_DOOR_PORT=($tls_port)\" $\"PRONTO_SRV_ROOT=($srv_root)\" $\"PRONTO_OMNISHELL_ROOT=($omni_root)\"]); $extra_env = ($extra_env | merge { CADDY_DOOR_PORT: $tls_port, PRONTO_SRV_ROOT: $srv_root, PRONTO_OMNISHELL_ROOT: $omni_root }) }; if (($certs | path join \"localhost.pem\") | path exists) { let tv = $\"($certs)/localhost.pem ($certs)/localhost-key.pem\"; $env_lines = ($env_lines | append $\"CADDY_TLS=($tv)\"); $extra_env = ($extra_env | merge { CADDY_TLS: $tv }) }; let sfile = ($env.CADDY_SCRIPTS_FILE? | default (if (($env.BAYT_LOCAL_SERVED_DIR? | default \"\") != \"\") { ($env.BAYT_LOCAL_SERVED_DIR | path join \"caddy/release-scripts\") } else { \"/etc/caddy/release-scripts\" })); let rel = (if ($sfile | path exists) { open --raw $sfile | str trim } else { \"\" }); $env_lines = ($env_lines | append $\"PRONTO_RELEASE_SCRIPTS=($rel)\"); $extra_env = ($extra_env | merge { PRONTO_RELEASE_SCRIPTS: $rel }); ($env_lines | str join (char nl)) + (char nl) | save -f $env_file; def roots [v: any] { match ($v | describe | str replace -r '<.*' '') { \"record\" => { $v | items {|k, x| if $k == \"root\" and ($x | describe) == \"string\" { [$x] } else { roots $x } } | flatten }, \"list\" | \"table\" => { $v | each {|x| roots $x } | flatten }, _ => [] } }; with-env $extra_env { let adapted = (^caddy adapt --envfile $env_file --config $cfg_src --adapter caddyfile); for r in (roots ($adapted | from json | get -o apps.http) | uniq) { if ($r | path exists) { do { cd $r; glob \"**/*\" --no-dir } | where ($it | path type) == \"file\" and (not ($it | str ends-with \".etag\")) | each {|f| let etag = $\"($f).etag\"; if (not ($etag | path exists)) { let d = (open --raw $f | hash sha256); ((char dquote) + $d + (char dquote)) | save --raw -f $etag } } | ignore } }; exec caddy run --envfile $env_file --config $cfg_src --adapter caddyfile }",
+    "do": "let origin = ($env.ORIGIN? | default \"\"); let h = ($origin | str replace -r '^https?://' ''); if ($h == $origin) or ($h | is-empty) or ($h !~ '^[A-Za-z0-9.:-]+$') { print -e $\"ORIGIN '($origin)' is no origin: set it to the scheme and host readers reach the door at, as https://app.example\"; exit 1 }; let p = (if ($h | str contains \":\") { $h | split row \":\" | last } else { \"8443\" }); let tls_port = (if (($env.CADDY_TLS_HOST_PORT? | default \"\") != \"\") { $env.CADDY_TLS_HOST_PORT } else { $p }); let work = ($env.BAYT_LOCAL_WORK_DIR? | default $nu.temp-dir); let cdir = ($work | path join $\"caddy-($nu.pid)-(random int 1000..9999)\"); mkdir ($cdir | path join \"data\") ($cdir | path join \"config\"); let env_file = ($cdir | path join \"env\"); let certs = (($env.CADDY_CERT_DIR? | default \".certs\") | path expand | str replace -a (char -u 5c) '/'); let served_dir = ($env.BAYT_LOCAL_SERVED_DIR? | default \"\"); let is_local = (($served_dir != \"\") and (($served_dir | path join \"srv\") | path exists)); let cfg_src = (if $is_local { '.pronto/docker/Caddyfile' } else { ($env.CADDY_CONFIG_FILE? | default (if ('.pronto/docker/Caddyfile' | path exists) { '.pronto/docker/Caddyfile' } else { \"/etc/caddy/Caddyfile\" })) }); mut env_lines = [$\"CADDY_TLS_HOST_PORT=($tls_port)\"]; mut extra_env = { XDG_DATA_HOME: ($env.CADDY_DATA_HOME? | default ($cdir | path join \"data\")), XDG_CONFIG_HOME: ($cdir | path join \"config\"), CADDY_TLS_HOST_PORT: $tls_port }; if $is_local { let served_fwd = ($served_dir | path expand | str replace -a (char -u 5c) '/'); let srv_root = $\"($served_fwd)/srv\"; let omni_root = $\"($served_fwd)/omnishell\"; $env_lines = ($env_lines | append [$\"CADDY_DOOR_PORT=($tls_port)\" $\"PRONTO_SRV_ROOT=($srv_root)\" $\"PRONTO_OMNISHELL_ROOT=($omni_root)\"]); $extra_env = ($extra_env | merge { CADDY_DOOR_PORT: $tls_port, PRONTO_SRV_ROOT: $srv_root, PRONTO_OMNISHELL_ROOT: $omni_root }) }; if (($certs | path join \"localhost.pem\") | path exists) { let tv = $\"($certs)/localhost.pem ($certs)/localhost-key.pem\"; $env_lines = ($env_lines | append $\"CADDY_TLS=($tv)\"); $extra_env = ($extra_env | merge { CADDY_TLS: $tv }) }; let sfile = ($env.CADDY_SCRIPTS_FILE? | default (if (($env.BAYT_LOCAL_SERVED_DIR? | default \"\") != \"\") { ($env.BAYT_LOCAL_SERVED_DIR | path join \"caddy/release-scripts\") } else { \"/etc/caddy/release-scripts\" })); let rel = (if ($sfile | path exists) { open --raw $sfile | str trim } else { \"\" }); $env_lines = ($env_lines | append $\"PRONTO_RELEASE_SCRIPTS=($rel)\"); $extra_env = ($extra_env | merge { PRONTO_RELEASE_SCRIPTS: $rel }); ($env_lines | str join (char nl)) + (char nl) | save -f $env_file; def roots [v: any] { match ($v | describe | str replace -r '<.*' '') { \"record\" => { $v | items {|k, x| if $k == \"root\" and ($x | describe) == \"string\" { [$x] } else { roots $x } } | flatten }, \"list\" | \"table\" => { $v | each {|x| roots $x } | flatten }, _ => [] } }; with-env $extra_env { let adapted = (^caddy adapt --envfile $env_file --config $cfg_src --adapter caddyfile); for r in (roots ($adapted | from json | get -o apps.http) | uniq) { if ($r | path exists) { do { cd $r; glob \"**/*\" --no-dir } | where ($it | path type) == \"file\" and (not ($it | str ends-with \".etag\")) | each {|f| let etag = $\"($f).etag\"; if (not ($etag | path exists)) { let d = (open --raw $f | hash sha256); ((char dquote) + $d + (char dquote)) | save --raw -f $etag } } | ignore } }; exec caddy run --envfile $env_file --config $cfg_src --adapter caddyfile }",
     "dockerfile": {
       "do": "case \"${ORIGIN#http://}\" in \"$ORIGIN\") h=${ORIGIN#https://};; *) h=${ORIGIN#http://};; esac; case \"$h\" in \"$ORIGIN\"|\"\"|*[!A-Za-z0-9.:-]*) echo \"ORIGIN '$ORIGIN' is no origin: set it to the scheme and host readers reach the door at, as https://app.example\" >&2; exit 1;; esac; : > /etc/caddy/env; case \"$h\" in *:*) _p=${h##*:};; *) _p=8443;; esac; export CADDY_TLS_HOST_PORT=\"${CADDY_TLS_HOST_PORT:-$_p}\"; printf 'CADDY_TLS_HOST_PORT=%s\\n' \"$CADDY_TLS_HOST_PORT\" >> /etc/caddy/env; if [ -f /certs/localhost.pem ]; then export CADDY_TLS='/certs/localhost.pem /certs/localhost-key.pem'; printf 'CADDY_TLS=%s\\n' \"$CADDY_TLS\" >> /etc/caddy/env; fi; PRONTO_RELEASE_SCRIPTS=$(cat /etc/caddy/release-scripts); export PRONTO_RELEASE_SCRIPTS; printf 'PRONTO_RELEASE_SCRIPTS=%s\\n' \"$PRONTO_RELEASE_SCRIPTS\" >> /etc/caddy/env; set -e -o pipefail; roots=$(caddy adapt --envfile /etc/caddy/env --config /etc/caddy/Caddyfile --adapter caddyfile | awk '{ while (match($0, /\"root\":\"[^\"]*\"/)) { print substr($0, RSTART + 8, RLENGTH - 9); $0 = substr($0, RSTART + RLENGTH) } }' | sort -u); if [ -n \"$roots\" ]; then find $roots -type f ! -name '*.etag' -exec sh -c 'set -e; q=$1; shift; for f do h=$(sha256sum < \"$f\"); printf \"$q%s$q\" \"${h%% *}\" > \"$f.etag\"; done' sh '\"' {} +; fi; exec caddy run --envfile /etc/caddy/env --config /etc/caddy/Caddyfile --adapter caddyfile",
       "shell": "sh"
@@ -475,7 +535,7 @@
   "activate": "",
   "srcs": {
     "globs": [
-      "docker/Caddyfile"
+      ".pronto/docker/Caddyfile"
     ],
     "exclude": []
   },
@@ -566,7 +626,7 @@
       },
       "outs": {
         "globs": [
-          "docker/Caddyfile"
+          ".pronto/docker/Caddyfile"
         ],
         "exclude": []
       },

@@ -1,0 +1,7 @@
+{"screen":"router","entity":"Device"}
+{"screen":"router","entity":"OfflineBundle"}
+{"screen":"router","entity":"PlaceAnswer"}
+{"screen":"router","entity":"PlaceSuggestion"}
+{"screen":"router","entity":"PlannerState"}
+{"screen":"router","entity":"RouteAnswer"}
+{"screen":"router","entity":"RouteSlot"}

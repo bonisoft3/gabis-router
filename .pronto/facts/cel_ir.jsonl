@@ -1,0 +1,42 @@
+{"cel":"this == 'device'"}
+{"cel":"this == 'planner'"}
+{"cel":"this >= -1 && this <= 1000"}
+{"cel":"this >= 0"}
+{"cel":"this >= 0 && this <= 200"}
+{"cel":"this >= 0 && this <= 32"}
+{"cel":"this >= 0 && this <= 64"}
+{"cel":"this in ['auto', 'light', 'dark']"}
+{"cel":"this in ['available', 'downloading', 'installed', 'error']"}
+{"cel":"this in ['closed', 'open']"}
+{"cel":"this in ['gabis-fast-city', 'gabis-safe-road', 'gabis-lite-gravel', 'fastbike-lowtraffic', 'fastbike-verylowtraffic', 'fastbike', 'gravel', 'trekking', 'mtb', 'shortest', 'custom']"}
+{"cel":"this in ['gbrouter', 'light', 'osm', 'cyclosm']"}
+{"cel":"this in ['idle', 'armed']"}
+{"cel":"this in ['idle', 'copied']"}
+{"cel":"this in ['idle', 'open']"}
+{"cel":"this in ['metric', 'imperial']"}
+{"cel":"this in ['none', 'custom', 'offline', 'about']"}
+{"cel":"this in ['off', 'on']"}
+{"cel":"this in ['open', 'collapsed']"}
+{"cel":"this in ['ready', 'empty']"}
+{"cel":"this in ['s0', 's1', 's2', 's3', 's4']"}
+{"cel":"this in ['sao-paulo', 'london', 'scotland', 'ireland']"}
+{"cel":"this in ['search', 'address', 'reverse']"}
+{"cel":"this in ['slot-0', 'slot-1', 'slot-2']"}
+{"cel":"this in ['surface', 'road', 'traffic', 'noise', 'speed', 'warnings']"}
+{"cel":"this in ['yes', 'no']"}
+{"cel":"this in [0, 1, 2]"}
+{"cel":"this in [250, 500, 1000, 2500, 5000]"}
+{"cel":"this.size() <= 120"}
+{"cel":"this.size() <= 131072"}
+{"cel":"this.size() <= 16384"}
+{"cel":"this.size() <= 2000"}
+{"cel":"this.size() <= 240"}
+{"cel":"this.size() <= 32"}
+{"cel":"this.size() <= 32768"}
+{"cel":"this.size() <= 40"}
+{"cel":"this.size() <= 4096"}
+{"cel":"this.size() <= 500"}
+{"cel":"this.size() <= 64"}
+{"cel":"this.size() <= 65536"}
+{"cel":"this.size() <= 8"}
+{"cel":"this.size() <= 8192"}

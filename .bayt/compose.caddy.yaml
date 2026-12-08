@@ -18,7 +18,7 @@ services:
     develop:
       watch:
       - action: sync+restart
-        path: ../docker/Caddyfile
+        path: ../.pronto/docker/Caddyfile
         target: /etc/caddy/Caddyfile
       - action: sync+restart
         path: ../.certs
@@ -36,11 +36,41 @@ services:
         path: ../offline-first-sw.js
         target: /srv/offline-first-sw.js
       - action: rebuild
-        path: ../shell/shell.yaml
-        target: /srv/shell/shell.yaml
+        path: ../.pronto/shell/index.json
+        target: /srv/.pronto/shell/index.json
       - action: rebuild
-        path: ../shell/shell.json
-        target: /srv/shell/shell.json
+        path: ../.pronto/shell/schema/device.json
+        target: /srv/.pronto/shell/schema/device.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/offline_bundle.json
+        target: /srv/.pronto/shell/schema/offline_bundle.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/place_answer.json
+        target: /srv/.pronto/shell/schema/place_answer.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/place_suggestion.json
+        target: /srv/.pronto/shell/schema/place_suggestion.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/planner_state.json
+        target: /srv/.pronto/shell/schema/planner_state.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/route_answer.json
+        target: /srv/.pronto/shell/schema/route_answer.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/route_slot.json
+        target: /srv/.pronto/shell/schema/route_slot.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/router.json
+        target: /srv/.pronto/shell/routes/router.json
+      - action: rebuild
+        path: ../.pronto/shell/seed/offline_bundle.jsonl
+        target: /srv/shell/seed/offline_bundle.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/planner_state.jsonl
+        target: /srv/shell/seed/planner_state.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/route_slot.jsonl
+        target: /srv/shell/seed/route_slot.jsonl
       - action: rebuild
         path: ../shell/design.css
         target: /srv/shell/design.css
@@ -96,8 +126,14 @@ services:
         path: ../ir.html
         target: /srv/docs/ir.html
       - action: rebuild
-        path: ../ir/card.css
-        target: /srv/docs/ir/card.css
+        path: ../.pronto/ir/card.css
+        target: /srv/docs/.pronto/ir/card.css
+      - action: rebuild
+        path: ../.pronto/ir/cards.js
+        target: /srv/docs/.pronto/ir/cards.js
+      - action: rebuild
+        path: ../.pronto/ir/cards.json
+        target: /srv/docs/.pronto/ir/cards.json
       - action: rebuild
         path: ../acceptance.md
         target: /srv/docs/acceptance.md
@@ -105,11 +141,11 @@ services:
         path: ../DESIGN.md
         target: /srv/docs/DESIGN.md
       - action: rebuild
-        path: ../ir/neighbourhood-app.svg
-        target: /srv/docs/ir/neighbourhood-app.svg
+        path: ../.pronto/ir/neighbourhood-app.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-app.svg
       - action: rebuild
-        path: ../ir/neighbourhood-router.svg
-        target: /srv/docs/ir/neighbourhood-router.svg
+        path: ../.pronto/ir/neighbourhood-router.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-router.svg
       - action: rebuild
         path: ../journal/2026-11-11-oracle-street-routing-and-waypoint-editing.png
         target: /srv/docs/journal/2026-11-11-oracle-street-routing-and-waypoint-editing.png

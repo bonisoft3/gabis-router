@@ -1,0 +1,4 @@
+{"id":"sao-paulo","title":"São Paulo Metro","coverage":"W50_S25 · Greater SP & Serra do Mar","size_label":"18.4 MB","status":"available","segments_cached":0,"pmtiles_ready":"no"}
+{"id":"london","title":"Greater London & England","coverage":"W5_N50 + E0_N50 · Thames Valley, Wales & Surrey","size_label":"24.1 MB","status":"available","segments_cached":0,"pmtiles_ready":"no"}
+{"id":"scotland","title":"Scotland & Highlands","coverage":"W5_N55 + W5_N60 · Cairngorms, Edinburgh & Orkney","size_label":"15.6 MB","status":"available","segments_cached":0,"pmtiles_ready":"no"}
+{"id":"ireland","title":"Ireland & West Coast","coverage":"W10_N50 + W10_N55 + W15_N50 · Wild Atlantic Way","size_label":"19.2 MB","status":"available","segments_cached":0,"pmtiles_ready":"no"}

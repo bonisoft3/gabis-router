@@ -1,0 +1,104 @@
+{"entity":"Device","name":"id","type":"string","cel":"this == 'device'"}
+{"entity":"Device","name":"theme","type":"string","cel":"this in ['auto', 'light', 'dark']"}
+{"entity":"Device","name":"units","type":"string","cel":"this in ['metric', 'imperial']"}
+{"entity":"PlannerState","name":"id","type":"string","cel":"this == 'planner'"}
+{"entity":"PlannerState","name":"drawer","type":"string","cel":"this in ['open', 'collapsed']"}
+{"entity":"PlannerState","name":"modal","type":"string","cel":"this in ['none', 'custom', 'offline', 'about']"}
+{"entity":"PlannerState","name":"breakdown_tab","type":"string","cel":"this in ['surface', 'road', 'traffic', 'noise', 'speed', 'warnings']"}
+{"entity":"PlannerState","name":"basemap","type":"string","cel":"this in ['gbrouter', 'light', 'osm', 'cyclosm']"}
+{"entity":"PlannerState","name":"terrain_3d","type":"string","cel":"this in ['off', 'on']"}
+{"entity":"PlannerState","name":"legend_open","type":"string","cel":"this in ['closed', 'open']"}
+{"entity":"PlannerState","name":"clear_confirm","type":"string","cel":"this in ['idle', 'armed']"}
+{"entity":"PlannerState","name":"share_status","type":"string","cel":"this in ['idle', 'copied']"}
+{"entity":"PlannerState","name":"search_step","type":"string","cel":"this in ['idle', 'open']"}
+{"entity":"PlannerState","name":"search_text","type":"string","cel":"this.size() <= 240"}
+{"entity":"PlannerState","name":"search_q","type":"string","cel":"this.size() <= 240"}
+{"entity":"PlannerState","name":"waypoints_json","type":"string","cel":"this.size() <= 16384"}
+{"entity":"PlannerState","name":"waypoint_count","type":"int32","cel":"this >= 0 && this <= 64"}
+{"entity":"PlannerState","name":"avoids_json","type":"string","cel":"this.size() <= 8192"}
+{"entity":"PlannerState","name":"avoid_count","type":"int32","cel":"this >= 0 && this <= 32"}
+{"entity":"PlannerState","name":"avoid_radius_m","type":"int32","cel":"this in [250, 500, 1000, 2500, 5000]"}
+{"entity":"PlannerState","name":"active_slot","type":"int32","cel":"this in [0, 1, 2]"}
+{"entity":"PlannerState","name":"active_profile","type":"string","cel":"this in ['gabis-fast-city', 'gabis-safe-road', 'gabis-lite-gravel', 'fastbike-lowtraffic', 'fastbike-verylowtraffic', 'fastbike', 'gravel', 'trekking', 'mtb', 'shortest', 'custom']"}
+{"entity":"PlannerState","name":"custom_brf","type":"string","cel":"this.size() <= 32768"}
+{"entity":"PlannerState","name":"request_key","type":"string","cel":"this.size() <= 65536"}
+{"entity":"PlannerState","name":"routes_geojson","type":"string","cel":"this.size() <= 131072"}
+{"entity":"PlannerState","name":"active_gpx","type":"string","cel":"this.size() <= 131072"}
+{"entity":"PlannerState","name":"gpx_import_xml","type":"string","cel":"this.size() <= 131072"}
+{"entity":"PlannerState","name":"hover_permille","type":"int32","cel":"this >= -1 && this <= 1000"}
+{"entity":"PlannerState","name":"hover_lon","type":"string","cel":"this.size() <= 32"}
+{"entity":"PlannerState","name":"hover_lat","type":"string","cel":"this.size() <= 32"}
+{"entity":"PlannerState","name":"inspect_lon","type":"string","cel":"this.size() <= 32"}
+{"entity":"PlannerState","name":"inspect_lat","type":"string","cel":"this.size() <= 32"}
+{"entity":"PlannerState","name":"inspect_summary","type":"string","cel":"this.size() <= 4096"}
+{"entity":"PlannerState","name":"center_lat","type":"string","cel":"this.size() <= 32"}
+{"entity":"PlannerState","name":"center_lon","type":"string","cel":"this.size() <= 32"}
+{"entity":"PlannerState","name":"zoom","type":"string","cel":"this.size() <= 32"}
+{"entity":"PlannerState","name":"start_label","type":"string","cel":"this.size() <= 240"}
+{"entity":"PlannerState","name":"end_label","type":"string","cel":"this.size() <= 240"}
+{"entity":"PlannerState","name":"active_distance_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"PlannerState","name":"active_ascent_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"PlannerState","name":"active_descent_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"PlannerState","name":"active_duration_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"PlannerState","name":"active_energy_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"PlannerState","name":"active_warnings_count","type":"int32","cel":"this >= 0 && this <= 200"}
+{"entity":"PlannerState","name":"active_elevation_json","type":"string","cel":"this.size() <= 65536"}
+{"entity":"PlannerState","name":"active_breakdown_json","type":"string","cel":"this.size() <= 65536"}
+{"entity":"PlannerState","name":"offline_seq","type":"int32","cel":"this >= 0"}
+{"entity":"RouteSlot","name":"id","type":"string","cel":"this in ['slot-0', 'slot-1', 'slot-2']"}
+{"entity":"RouteSlot","name":"slot_index","type":"int32","cel":"this in [0, 1, 2]"}
+{"entity":"RouteSlot","name":"active","type":"string","cel":"this in ['yes', 'no']"}
+{"entity":"RouteSlot","name":"profile","type":"string","cel":"this in ['gabis-fast-city', 'gabis-safe-road', 'gabis-lite-gravel', 'fastbike-lowtraffic', 'fastbike-verylowtraffic', 'fastbike', 'gravel', 'trekking', 'mtb', 'shortest', 'custom']"}
+{"entity":"RouteSlot","name":"profile_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"RouteSlot","name":"alt","type":"int32","cel":"this in [0, 1, 2]"}
+{"entity":"RouteSlot","name":"alt_label","type":"string","cel":"this.size() <= 32"}
+{"entity":"RouteSlot","name":"status","type":"string","cel":"this in ['ready', 'empty']"}
+{"entity":"RouteSlot","name":"distance_m","type":"int32","cel":"this >= 0"}
+{"entity":"RouteSlot","name":"distance_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"RouteSlot","name":"ascent_m","type":"int32","cel":"this >= 0"}
+{"entity":"RouteSlot","name":"ascent_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"RouteSlot","name":"descent_m","type":"int32","cel":"this >= 0"}
+{"entity":"RouteSlot","name":"descent_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"RouteSlot","name":"time_s","type":"int32","cel":"this >= 0"}
+{"entity":"RouteSlot","name":"duration_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"RouteSlot","name":"energy_kcal","type":"int32","cel":"this >= 0"}
+{"entity":"RouteSlot","name":"warnings_count","type":"int32","cel":"this >= 0"}
+{"entity":"RouteSlot","name":"elevation_json","type":"string","cel":"this.size() <= 65536"}
+{"entity":"RouteSlot","name":"breakdown_json","type":"string","cel":"this.size() <= 65536"}
+{"entity":"RouteAnswer","name":"id","type":"string","cel":null}
+{"entity":"RouteAnswer","name":"request_key","type":"string","cel":"this.size() <= 65536"}
+{"entity":"RouteAnswer","name":"slot_0_json","type":"string","cel":"this.size() <= 131072"}
+{"entity":"RouteAnswer","name":"slot_1_json","type":"string","cel":"this.size() <= 131072"}
+{"entity":"RouteAnswer","name":"slot_2_json","type":"string","cel":"this.size() <= 131072"}
+{"entity":"RouteAnswer","name":"routes_geojson","type":"string","cel":"this.size() <= 131072"}
+{"entity":"RouteAnswer","name":"active_gpx","type":"string","cel":"this.size() <= 131072"}
+{"entity":"RouteAnswer","name":"inspect_json","type":"string","cel":"this.size() <= 16384"}
+{"entity":"RouteAnswer","name":"matched_waypoints_json","type":"string","cel":"this.size() <= 16384"}
+{"entity":"RouteAnswer","name":"offline_json","type":"string","cel":"this.size() <= 16384"}
+{"entity":"PlaceAnswer","name":"id","type":"string","cel":null}
+{"entity":"PlaceAnswer","name":"kind","type":"string","cel":"this in ['search', 'address', 'reverse']"}
+{"entity":"PlaceAnswer","name":"q","type":"string","cel":"this.size() <= 2000"}
+{"entity":"PlaceAnswer","name":"lang","type":"string","cel":"this.size() <= 8"}
+{"entity":"PlaceAnswer","name":"p0","type":"string","cel":"this.size() <= 2000"}
+{"entity":"PlaceAnswer","name":"p1","type":"string","cel":"this.size() <= 2000"}
+{"entity":"PlaceAnswer","name":"p2","type":"string","cel":"this.size() <= 2000"}
+{"entity":"PlaceAnswer","name":"p3","type":"string","cel":"this.size() <= 2000"}
+{"entity":"PlaceAnswer","name":"p4","type":"string","cel":"this.size() <= 2000"}
+{"entity":"PlaceSuggestion","name":"id","type":"string","cel":"this in ['s0', 's1', 's2', 's3', 's4']"}
+{"entity":"PlaceSuggestion","name":"q","type":"string","cel":"this.size() <= 2000"}
+{"entity":"PlaceSuggestion","name":"label","type":"string","cel":"this.size() <= 500"}
+{"entity":"PlaceSuggestion","name":"line1","type":"string","cel":"this.size() <= 240"}
+{"entity":"PlaceSuggestion","name":"district","type":"string","cel":"this.size() <= 120"}
+{"entity":"PlaceSuggestion","name":"city","type":"string","cel":"this.size() <= 120"}
+{"entity":"PlaceSuggestion","name":"region","type":"string","cel":"this.size() <= 120"}
+{"entity":"PlaceSuggestion","name":"postal_code","type":"string","cel":"this.size() <= 40"}
+{"entity":"PlaceSuggestion","name":"country","type":"string","cel":"this.size() <= 8"}
+{"entity":"PlaceSuggestion","name":"latitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"PlaceSuggestion","name":"longitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"OfflineBundle","name":"id","type":"string","cel":"this in ['sao-paulo', 'london', 'scotland', 'ireland']"}
+{"entity":"OfflineBundle","name":"title","type":"string","cel":"this.size() <= 120"}
+{"entity":"OfflineBundle","name":"coverage","type":"string","cel":"this.size() <= 240"}
+{"entity":"OfflineBundle","name":"size_label","type":"string","cel":"this.size() <= 64"}
+{"entity":"OfflineBundle","name":"status","type":"string","cel":"this in ['available', 'downloading', 'installed', 'error']"}
+{"entity":"OfflineBundle","name":"segments_cached","type":"int32","cel":"this >= 0"}
+{"entity":"OfflineBundle","name":"pmtiles_ready","type":"string","cel":"this in ['yes', 'no']"}

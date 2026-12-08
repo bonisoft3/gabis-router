@@ -1,0 +1,202 @@
+{"locale":"en","key":"locale_code","arm":"","value":"en"}
+{"locale":"en","key":"lang_en","arm":"","value":"EN"}
+{"locale":"en","key":"lang_pt","arm":"","value":"PT-BR"}
+{"locale":"en","key":"app_title","arm":"","value":"Gabi's Router"}
+{"locale":"en","key":"app_subtitle","arm":"","value":"Tactical Route Planner & Elevation Studio"}
+{"locale":"en","key":"nav_router","arm":"","value":"Route Planner"}
+{"locale":"en","key":"theme_auto","arm":"","value":"Auto"}
+{"locale":"en","key":"theme_light","arm":"","value":"Light"}
+{"locale":"en","key":"theme_dark","arm":"","value":"Dark"}
+{"locale":"en","key":"units_metric","arm":"","value":"km / m"}
+{"locale":"en","key":"units_imperial","arm":"","value":"mi / ft"}
+{"locale":"en","key":"drawer_toggle","arm":"","value":"Panel"}
+{"locale":"en","key":"modal_custom","arm":"","value":"Custom .brf"}
+{"locale":"en","key":"modal_offline","arm":"","value":"Offline Regions"}
+{"locale":"en","key":"modal_about","arm":"","value":"Guide"}
+{"locale":"en","key":"modal_close","arm":"","value":"Close"}
+{"locale":"en","key":"search_placeholder","arm":"","value":"Search place or coordinates (lat, lon)..."}
+{"locale":"en","key":"search_label","arm":"","value":"Search place or coordinates"}
+{"locale":"en","key":"search_submit","arm":"","value":"Search"}
+{"locale":"en","key":"search_clear","arm":"","value":"Close"}
+{"locale":"en","key":"preset_london","arm":"","value":"London Commute"}
+{"locale":"en","key":"preset_saopaulo","arm":"","value":"São Paulo Ciclovia"}
+{"locale":"en","key":"preset_loop","arm":"","value":"Regent's Loop"}
+{"locale":"en","key":"slots_heading","arm":"","value":"Comparison Slots"}
+{"locale":"en","key":"slot_activate","arm":"","value":"Focus"}
+{"locale":"en","key":"slot_profile_label","arm":"","value":"Routing profile"}
+{"locale":"en","key":"profile_gabis_fast_city","arm":"","value":"Gabi's Fast City"}
+{"locale":"en","key":"profile_gabis_safe_road","arm":"","value":"Gabi's Safe Road"}
+{"locale":"en","key":"profile_gabis_lite_gravel","arm":"","value":"Gabi's Lite Gravel"}
+{"locale":"en","key":"profile_fastbike_lowtraffic","arm":"","value":"Fastbike Low Traffic"}
+{"locale":"en","key":"profile_fastbike_verylowtraffic","arm":"","value":"Fastbike Very Quiet"}
+{"locale":"en","key":"profile_fastbike","arm":"","value":"Fastbike"}
+{"locale":"en","key":"profile_gravel","arm":"","value":"Gravel"}
+{"locale":"en","key":"profile_trekking","arm":"","value":"Trekking"}
+{"locale":"en","key":"profile_mtb","arm":"","value":"Mountain Bike"}
+{"locale":"en","key":"profile_shortest","arm":"","value":"Shortest"}
+{"locale":"en","key":"profile_custom","arm":"","value":"Custom .brf"}
+{"locale":"en","key":"alt_0","arm":"","value":"Primary"}
+{"locale":"en","key":"alt_1","arm":"","value":"Alt 1"}
+{"locale":"en","key":"alt_2","arm":"","value":"Alt 2"}
+{"locale":"en","key":"alt_3","arm":"","value":"Alt 3"}
+{"locale":"en","key":"stat_distance","arm":"","value":"Distance"}
+{"locale":"en","key":"stat_ascent","arm":"","value":"Ascent"}
+{"locale":"en","key":"stat_descent","arm":"","value":"Descent"}
+{"locale":"en","key":"stat_time","arm":"","value":"Est. Time"}
+{"locale":"en","key":"stat_energy","arm":"","value":"Energy"}
+{"locale":"en","key":"stat_cost","arm":"","value":"Cost"}
+{"locale":"en","key":"route_actions_heading","arm":"","value":"Route Actions"}
+{"locale":"en","key":"btn_reverse","arm":"","value":"Reverse"}
+{"locale":"en","key":"btn_roundtrip","arm":"","value":"Round Trip"}
+{"locale":"en","key":"btn_avoid_zone","arm":"","value":"Add Avoid Zone"}
+{"locale":"en","key":"btn_clear_avoids","arm":"","value":"Clear Avoids"}
+{"locale":"en","key":"btn_import_gpx","arm":"","value":"Import GPX"}
+{"locale":"en","key":"btn_export_gpx","arm":"","value":"Export GPX"}
+{"locale":"en","key":"btn_apply_gpx","arm":"","value":"Apply GPX"}
+{"locale":"en","key":"btn_share_route","arm":"","value":"Share Link"}
+{"locale":"en","key":"share_copied_badge","arm":"","value":"Link copied to clipboard"}
+{"locale":"en","key":"btn_clear_route","arm":"","value":"Clear Route"}
+{"locale":"en","key":"btn_clear_confirm","arm":"","value":"Confirm Clear"}
+{"locale":"en","key":"btn_clear_cancel","arm":"","value":"Cancel"}
+{"locale":"en","key":"elevation_heading","arm":"","value":"Elevation & Grade Profile"}
+{"locale":"en","key":"breakdown_heading","arm":"","value":"Telemetry Breakdown"}
+{"locale":"en","key":"tab_surface","arm":"","value":"Surface"}
+{"locale":"en","key":"tab_road","arm":"","value":"Road Type"}
+{"locale":"en","key":"tab_traffic","arm":"","value":"Traffic"}
+{"locale":"en","key":"tab_noise","arm":"","value":"Noise"}
+{"locale":"en","key":"tab_speed","arm":"","value":"Max Speed"}
+{"locale":"en","key":"tab_warnings","arm":"","value":"Warnings"}
+{"locale":"en","key":"basemap_gbrouter","arm":"","value":"Topographic"}
+{"locale":"en","key":"basemap_light","arm":"","value":"Positron"}
+{"locale":"en","key":"basemap_osm","arm":"","value":"OSM Standard"}
+{"locale":"en","key":"basemap_cyclosm","arm":"","value":"CyclOSM"}
+{"locale":"en","key":"btn_terrain_3d","arm":"","value":"3D Terrain"}
+{"locale":"en","key":"btn_legend","arm":"","value":"Legend"}
+{"locale":"en","key":"legend_title","arm":"","value":"Grade & Slot Colors"}
+{"locale":"en","key":"legend_slot_a","arm":"","value":"Slot A — Safety Emerald"}
+{"locale":"en","key":"legend_slot_b","arm":"","value":"Slot B — Fast Violet"}
+{"locale":"en","key":"legend_slot_c","arm":"","value":"Slot C — Gravel Amber"}
+{"locale":"en","key":"legend_grade_flat","arm":"","value":"0–3% Gentle Grade"}
+{"locale":"en","key":"legend_grade_mod","arm":"","value":"4–8% Moderate Climb"}
+{"locale":"en","key":"legend_grade_steep","arm":"","value":"9%+ Steep Climb"}
+{"locale":"en","key":"inspector_heading","arm":"","value":"Segment Inspector"}
+{"locale":"en","key":"custom_modal_title","arm":"","value":"Custom BRouter Profile (.brf)"}
+{"locale":"en","key":"custom_modal_desc","arm":"","value":"Edit kinematic weights and surface penalties in BRouter expression syntax and apply to active routes."}
+{"locale":"en","key":"custom_editor_label","arm":"","value":"BRouter .brf profile source"}
+{"locale":"en","key":"btn_apply_custom","arm":"","value":"Compile & Route"}
+{"locale":"en","key":"offline_modal_title","arm":"","value":"Offline Regional Routing Bundles"}
+{"locale":"en","key":"offline_modal_desc","arm":"","value":"Download pre-indexed BRouter .rd5 tile packs into browser storage for zero-network routing."}
+{"locale":"en","key":"btn_bundle_download","arm":"","value":"Download Pack"}
+{"locale":"en","key":"btn_bundle_delete","arm":"","value":"Remove"}
+{"locale":"en","key":"bundle_status_available","arm":"","value":"Available"}
+{"locale":"en","key":"bundle_status_downloading","arm":"","value":"Downloading…"}
+{"locale":"en","key":"bundle_status_installed","arm":"","value":"✓ Installed"}
+{"locale":"en","key":"bundle_status_error","arm":"","value":"Download failed"}
+{"locale":"en","key":"about_modal_title","arm":"","value":"About Gabi's Router"}
+{"locale":"en","key":"about_modal_body","arm":"","value":"Client-side cycling, gravel, and hiking route planner powered by brouter-rs compiled to WebAssembly, MapLibre GL, and Pronto Cortex statecharts."}
+{"locale":"en","key":"about_tips_title","arm":"","value":"Quick Controls"}
+{"locale":"en","key":"about_tip_1","arm":"","value":"Click anywhere on the map to append waypoints; drag markers to reroute live."}
+{"locale":"en","key":"about_tip_2","arm":"","value":"Right-click the map to set start, destination, intermediate via point, or avoid zone."}
+{"locale":"en","key":"about_tip_3","arm":"","value":"Compare up to 3 routing profiles simultaneously across Slots A, B, and C."}
+{"locale":"en","key":"via_waypoint_label","arm":"","value":"Intermediate via point"}
+{"locale":"pt-BR","key":"locale_code","arm":"","value":"pt-BR"}
+{"locale":"pt-BR","key":"lang_en","arm":"","value":"EN"}
+{"locale":"pt-BR","key":"lang_pt","arm":"","value":"PT-BR"}
+{"locale":"pt-BR","key":"app_title","arm":"","value":"Gabi's Router"}
+{"locale":"pt-BR","key":"app_subtitle","arm":"","value":"Planejador Tático de Rotas e Elevação"}
+{"locale":"pt-BR","key":"nav_router","arm":"","value":"Planejador"}
+{"locale":"pt-BR","key":"theme_auto","arm":"","value":"Auto"}
+{"locale":"pt-BR","key":"theme_light","arm":"","value":"Claro"}
+{"locale":"pt-BR","key":"theme_dark","arm":"","value":"Escuro"}
+{"locale":"pt-BR","key":"units_metric","arm":"","value":"km / m"}
+{"locale":"pt-BR","key":"units_imperial","arm":"","value":"mi / ft"}
+{"locale":"pt-BR","key":"drawer_toggle","arm":"","value":"Painel"}
+{"locale":"pt-BR","key":"modal_custom","arm":"","value":"Perfil .brf"}
+{"locale":"pt-BR","key":"modal_offline","arm":"","value":"Regiões Offline"}
+{"locale":"pt-BR","key":"modal_about","arm":"","value":"Guia"}
+{"locale":"pt-BR","key":"modal_close","arm":"","value":"Fechar"}
+{"locale":"pt-BR","key":"search_placeholder","arm":"","value":"Buscar local ou coordenadas (lat, lon)..."}
+{"locale":"pt-BR","key":"search_label","arm":"","value":"Buscar local ou coordenadas"}
+{"locale":"pt-BR","key":"search_submit","arm":"","value":"Buscar"}
+{"locale":"pt-BR","key":"search_clear","arm":"","value":"Fechar"}
+{"locale":"pt-BR","key":"preset_london","arm":"","value":"Trajeto Londres"}
+{"locale":"pt-BR","key":"preset_saopaulo","arm":"","value":"Ciclovia São Paulo"}
+{"locale":"pt-BR","key":"preset_loop","arm":"","value":"Circuito Regent's"}
+{"locale":"pt-BR","key":"slots_heading","arm":"","value":"Comparação de Rotas"}
+{"locale":"pt-BR","key":"slot_activate","arm":"","value":"Focar"}
+{"locale":"pt-BR","key":"slot_profile_label","arm":"","value":"Perfil de rota"}
+{"locale":"pt-BR","key":"profile_gabis_fast_city","arm":"","value":"Gabi's Rápido Urbano"}
+{"locale":"pt-BR","key":"profile_gabis_safe_road","arm":"","value":"Gabi's Via Segura"}
+{"locale":"pt-BR","key":"profile_gabis_lite_gravel","arm":"","value":"Gabi's Gravel Leve"}
+{"locale":"pt-BR","key":"profile_fastbike_lowtraffic","arm":"","value":"Speed Pouco Tráfego"}
+{"locale":"pt-BR","key":"profile_fastbike_verylowtraffic","arm":"","value":"Speed Via Calma"}
+{"locale":"pt-BR","key":"profile_fastbike","arm":"","value":"Speed / Estrada"}
+{"locale":"pt-BR","key":"profile_gravel","arm":"","value":"Gravel"}
+{"locale":"pt-BR","key":"profile_trekking","arm":"","value":"Cicloturismo"}
+{"locale":"pt-BR","key":"profile_mtb","arm":"","value":"Mountain Bike"}
+{"locale":"pt-BR","key":"profile_shortest","arm":"","value":"Menor Caminho"}
+{"locale":"pt-BR","key":"profile_custom","arm":"","value":"Personalizado .brf"}
+{"locale":"pt-BR","key":"alt_0","arm":"","value":"Principal"}
+{"locale":"pt-BR","key":"alt_1","arm":"","value":"Alt 1"}
+{"locale":"pt-BR","key":"alt_2","arm":"","value":"Alt 2"}
+{"locale":"pt-BR","key":"alt_3","arm":"","value":"Alt 3"}
+{"locale":"pt-BR","key":"stat_distance","arm":"","value":"Distância"}
+{"locale":"pt-BR","key":"stat_ascent","arm":"","value":"Subida"}
+{"locale":"pt-BR","key":"stat_descent","arm":"","value":"Descida"}
+{"locale":"pt-BR","key":"stat_time","arm":"","value":"Tempo Est."}
+{"locale":"pt-BR","key":"stat_energy","arm":"","value":"Energia"}
+{"locale":"pt-BR","key":"stat_cost","arm":"","value":"Custo"}
+{"locale":"pt-BR","key":"route_actions_heading","arm":"","value":"Ações da Rota"}
+{"locale":"pt-BR","key":"btn_reverse","arm":"","value":"Inverter"}
+{"locale":"pt-BR","key":"btn_roundtrip","arm":"","value":"Ida e Volta"}
+{"locale":"pt-BR","key":"btn_avoid_zone","arm":"","value":"Evitar Área"}
+{"locale":"pt-BR","key":"btn_clear_avoids","arm":"","value":"Limpar Áreas"}
+{"locale":"pt-BR","key":"btn_import_gpx","arm":"","value":"Importar GPX"}
+{"locale":"pt-BR","key":"btn_export_gpx","arm":"","value":"Exportar GPX"}
+{"locale":"pt-BR","key":"btn_apply_gpx","arm":"","value":"Aplicar GPX"}
+{"locale":"pt-BR","key":"btn_share_route","arm":"","value":"Compartilhar"}
+{"locale":"pt-BR","key":"share_copied_badge","arm":"","value":"Link copiado para a área de transferência"}
+{"locale":"pt-BR","key":"btn_clear_route","arm":"","value":"Limpar Rota"}
+{"locale":"pt-BR","key":"btn_clear_confirm","arm":"","value":"Confirmar Limpeza"}
+{"locale":"pt-BR","key":"btn_clear_cancel","arm":"","value":"Cancelar"}
+{"locale":"pt-BR","key":"elevation_heading","arm":"","value":"Perfil de Elevação e Inclinação"}
+{"locale":"pt-BR","key":"breakdown_heading","arm":"","value":"Análise da Superfície e Via"}
+{"locale":"pt-BR","key":"tab_surface","arm":"","value":"Superfície"}
+{"locale":"pt-BR","key":"tab_road","arm":"","value":"Tipo de Via"}
+{"locale":"pt-BR","key":"tab_traffic","arm":"","value":"Tráfego"}
+{"locale":"pt-BR","key":"tab_noise","arm":"","value":"Ruído"}
+{"locale":"pt-BR","key":"tab_speed","arm":"","value":"Velocidade"}
+{"locale":"pt-BR","key":"tab_warnings","arm":"","value":"Alertas"}
+{"locale":"pt-BR","key":"basemap_gbrouter","arm":"","value":"Topográfico"}
+{"locale":"pt-BR","key":"basemap_light","arm":"","value":"Claro"}
+{"locale":"pt-BR","key":"basemap_osm","arm":"","value":"OSM Padrão"}
+{"locale":"pt-BR","key":"basemap_cyclosm","arm":"","value":"CyclOSM"}
+{"locale":"pt-BR","key":"btn_terrain_3d","arm":"","value":"Terreno 3D"}
+{"locale":"pt-BR","key":"btn_legend","arm":"","value":"Legenda"}
+{"locale":"pt-BR","key":"legend_title","arm":"","value":"Inclinação e Slots"}
+{"locale":"pt-BR","key":"legend_slot_a","arm":"","value":"Slot A — Esmeralda"}
+{"locale":"pt-BR","key":"legend_slot_b","arm":"","value":"Slot B — Violeta"}
+{"locale":"pt-BR","key":"legend_slot_c","arm":"","value":"Slot C — Âmbar"}
+{"locale":"pt-BR","key":"legend_grade_flat","arm":"","value":"0–3% Plano / Suave"}
+{"locale":"pt-BR","key":"legend_grade_mod","arm":"","value":"4–8% Subida Moderada"}
+{"locale":"pt-BR","key":"legend_grade_steep","arm":"","value":"9%+ Subida Íngreme"}
+{"locale":"pt-BR","key":"inspector_heading","arm":"","value":"Inspetor de Trecho"}
+{"locale":"pt-BR","key":"custom_modal_title","arm":"","value":"Perfil BRouter Personalizado (.brf)"}
+{"locale":"pt-BR","key":"custom_modal_desc","arm":"","value":"Edite pesos cinemáticos e penalidades de superfície na sintaxe BRouter e aplique às rotas."}
+{"locale":"pt-BR","key":"custom_editor_label","arm":"","value":"Código-fonte do perfil .brf"}
+{"locale":"pt-BR","key":"btn_apply_custom","arm":"","value":"Compilar e Calcular"}
+{"locale":"pt-BR","key":"offline_modal_title","arm":"","value":"Pacotes Regionais Offline (.rd5)"}
+{"locale":"pt-BR","key":"offline_modal_desc","arm":"","value":"Baixe pacotes de blocos .rd5 para armazenamento local e roteamento sem internet."}
+{"locale":"pt-BR","key":"btn_bundle_download","arm":"","value":"Baixar Pacote"}
+{"locale":"pt-BR","key":"btn_bundle_delete","arm":"","value":"Remover"}
+{"locale":"pt-BR","key":"bundle_status_available","arm":"","value":"Disponível"}
+{"locale":"pt-BR","key":"bundle_status_downloading","arm":"","value":"Baixando…"}
+{"locale":"pt-BR","key":"bundle_status_installed","arm":"","value":"✓ Instalado"}
+{"locale":"pt-BR","key":"bundle_status_error","arm":"","value":"Falha no download"}
+{"locale":"pt-BR","key":"about_modal_title","arm":"","value":"Sobre o Gabi's Router"}
+{"locale":"pt-BR","key":"about_modal_body","arm":"","value":"Planejador de rotas para ciclismo, gravel e caminhada com brouter-rs em WebAssembly, MapLibre GL e máquinas de estado Pronto Cortex."}
+{"locale":"pt-BR","key":"about_tips_title","arm":"","value":"Controles Rápidos"}
+{"locale":"pt-BR","key":"about_tip_1","arm":"","value":"Clique no mapa para adicionar pontos; arraste os marcadores para recalcular."}
+{"locale":"pt-BR","key":"about_tip_2","arm":"","value":"Clique com o botão direito no mapa para definir origem, destino, ponto intermediário ou área evitada."}
+{"locale":"pt-BR","key":"about_tip_3","arm":"","value":"Compare até 3 perfis simultaneamente nos Slots A, B e C."}
+{"locale":"pt-BR","key":"via_waypoint_label","arm":"","value":"Ponto intermediário (via)"}

@@ -565,7 +565,7 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "shell/shell.yaml",
+              ".pronto/shell/**",
               "shell/screens/router.html",
               "shell/screens/router.css"
             ],
@@ -578,7 +578,7 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "docker/Caddyfile"
+              ".pronto/docker/Caddyfile"
             ],
             "exclude": []
           }
@@ -593,8 +593,18 @@
               "shell/shell.css",
               "shell/boot.js",
               "offline-first-sw.js",
-              "shell/shell.yaml",
-              "shell/shell.json",
+              ".pronto/shell/index.json",
+              ".pronto/shell/schema/device.json",
+              ".pronto/shell/schema/offline_bundle.json",
+              ".pronto/shell/schema/place_answer.json",
+              ".pronto/shell/schema/place_suggestion.json",
+              ".pronto/shell/schema/planner_state.json",
+              ".pronto/shell/schema/route_answer.json",
+              ".pronto/shell/schema/route_slot.json",
+              ".pronto/shell/routes/router.json",
+              ".pronto/shell/seed/offline_bundle.jsonl",
+              ".pronto/shell/seed/planner_state.jsonl",
+              ".pronto/shell/seed/route_slot.jsonl",
               "shell/design.css",
               "shell/screens/router.html",
               "shell/screens/router.css",
@@ -627,11 +637,13 @@
               "brief.html",
               "journal.html",
               "ir.html",
-              "ir/card.css",
+              ".pronto/ir/card.css",
+              ".pronto/ir/cards.js",
+              ".pronto/ir/cards.json",
               "acceptance.md",
               "DESIGN.md",
-              "ir/neighbourhood-app.svg",
-              "ir/neighbourhood-router.svg",
+              ".pronto/ir/neighbourhood-app.svg",
+              ".pronto/ir/neighbourhood-router.svg",
               "journal/2026-11-11-oracle-street-routing-and-waypoint-editing.png",
               "journal/2026-11-11-sprint-1-london-route.png",
               "journal/2026-11-11-sprint-2-slot-comparison.png",
@@ -734,7 +746,7 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "shell/shell.yaml",
+          ".pronto/shell/**",
           "shell/screens/router.html",
           "shell/screens/router.css"
         ],
@@ -747,7 +759,7 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "docker/Caddyfile"
+          ".pronto/docker/Caddyfile"
         ],
         "exclude": []
       }
@@ -762,8 +774,18 @@
           "shell/shell.css",
           "shell/boot.js",
           "offline-first-sw.js",
-          "shell/shell.yaml",
-          "shell/shell.json",
+          ".pronto/shell/index.json",
+          ".pronto/shell/schema/device.json",
+          ".pronto/shell/schema/offline_bundle.json",
+          ".pronto/shell/schema/place_answer.json",
+          ".pronto/shell/schema/place_suggestion.json",
+          ".pronto/shell/schema/planner_state.json",
+          ".pronto/shell/schema/route_answer.json",
+          ".pronto/shell/schema/route_slot.json",
+          ".pronto/shell/routes/router.json",
+          ".pronto/shell/seed/offline_bundle.jsonl",
+          ".pronto/shell/seed/planner_state.jsonl",
+          ".pronto/shell/seed/route_slot.jsonl",
           "shell/design.css",
           "shell/screens/router.html",
           "shell/screens/router.css",
@@ -796,11 +818,13 @@
           "brief.html",
           "journal.html",
           "ir.html",
-          "ir/card.css",
+          ".pronto/ir/card.css",
+          ".pronto/ir/cards.js",
+          ".pronto/ir/cards.json",
           "acceptance.md",
           "DESIGN.md",
-          "ir/neighbourhood-app.svg",
-          "ir/neighbourhood-router.svg",
+          ".pronto/ir/neighbourhood-app.svg",
+          ".pronto/ir/neighbourhood-router.svg",
           "journal/2026-11-11-oracle-street-routing-and-waypoint-editing.png",
           "journal/2026-11-11-sprint-1-london-route.png",
           "journal/2026-11-11-sprint-2-slot-comparison.png",

@@ -1,0 +1,91 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 65536
+      },
+      "name": "request_key",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 131072
+      },
+      "name": "slot_0_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 131072
+      },
+      "name": "slot_1_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 131072
+      },
+      "name": "slot_2_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 131072
+      },
+      "name": "routes_geojson",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 131072
+      },
+      "name": "active_gpx",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16384
+      },
+      "name": "inspect_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16384
+      },
+      "name": "matched_waypoints_json",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16384
+      },
+      "name": "offline_json",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "uniques": [
+    {
+      "name": "uq_route_answer_key",
+      "cols": [
+        "request_key"
+      ]
+    }
+  ]
+}

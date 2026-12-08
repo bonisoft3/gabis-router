@@ -1,5 +1,5 @@
 // The build graph is authored in program.cue (the build seat) and
-// emitted as bayt.json, which bayt generate reads and validates
+// emitted under .pronto/bayt/, which bayt generate reads and validates
 // through bayt.#render. This file redeclares only the escape-hatch
 // seams.
 package gabis_router
@@ -10,7 +10,7 @@ import (
 	prontoloop "github.com/bonisoft3/pronto/loops:sayt"
 )
 
-_baytJson: true
+_baytProject: ".pronto/bayt"
 
 // Compiled escape hatches (ir.html: gpx-io)
 // live in program.cue's cluster unification; this redeclaration

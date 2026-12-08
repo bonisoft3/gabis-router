@@ -1,0 +1,69 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "sao-paulo",
+        "london",
+        "scotland",
+        "ireland"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 120
+      },
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 240
+      },
+      "name": "coverage",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "size_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "available",
+        "downloading",
+        "installed",
+        "error"
+      ],
+      "name": "status",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "segments_cached",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "name": "pmtiles_ready",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

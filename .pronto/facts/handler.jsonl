@@ -1,0 +1,8 @@
+{"path":"shell/handlers/is_key.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/map_action.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/place_found.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/planner_action.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/route_answered.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/search_submitted.js","completion":"arrow","role":"handler"}
+{"path":"shell/renderers/elevation-chart.js","completion":"arrow","role":"renderer"}
+{"path":"shell/renderers/surface-breakdown.js","completion":"arrow","role":"renderer"}
