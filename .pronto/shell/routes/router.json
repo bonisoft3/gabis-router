@@ -4,6 +4,7 @@
   ],
   "path": "/",
   "screen": "router",
+  "offlineReads": "local",
   "nav": {
     "key": "nav_router",
     "label": "Gabi's Router",

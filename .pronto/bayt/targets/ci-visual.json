@@ -236,7 +236,7 @@
         "copy": {
           "from": {
             "name": "bayt",
-            "image": "bonitao/bayt-runtime:1.5.5@sha256:62216c5abe99583fccaf1976446ba6cb59619fea047b6109a72dc7195a8e62fe"
+            "image": "bonitao/bayt-runtime:1.7.0@sha256:1b79d641cfd960fd5a078a621e7d9c163c1dc0c44ebab3b9a37d75afcd76b9f8"
           },
           "srcs": [
             "."
