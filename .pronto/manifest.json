@@ -40,7 +40,7 @@
     ".pronto/shell/seed/offline_bundle.jsonl",
     ".pronto/shell/seed/planner_state.jsonl",
     ".pronto/shell/seed/route_slot.jsonl",
-    ".say.yaml",
+    ".say.json",
     ".vscode/tasks.json",
     "bayt.cue",
     "brief.html",

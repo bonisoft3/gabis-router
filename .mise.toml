@@ -16,11 +16,11 @@ slsa = false
 
 [tools]
 'github:FiloSottile/mkcert' = 'v1.4.4'
-'github:bonisoft3/bayt' = '0.81.0'
-'github:bonisoft3/mecha' = '0.55.0'
-'github:bonisoft3/omnishell' = '0.55.0'
-'github:bonisoft3/pronto' = '1.39.0'
-'github:bonisoft3/sayt' = '0.51.1'
+'github:bonisoft3/bayt' = '0.82.0'
+'github:bonisoft3/mecha' = '0.61.0'
+'github:bonisoft3/omnishell' = '0.61.0'
+'github:bonisoft3/pronto' = '1.46.0'
+'github:bonisoft3/sayt' = '0.52.1'
 'github:bufbuild/buf' = '1.74.0'
 'github:caddyserver/caddy' = '2.11.7'
 'github:cue-lang/cue' = '0.18.0'
