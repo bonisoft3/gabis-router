@@ -40,6 +40,8 @@
     ".pronto/shell/seed/offline_bundle.jsonl",
     ".pronto/shell/seed/planner_state.jsonl",
     ".pronto/shell/seed/route_slot.jsonl",
+    ".pronto/verification/cortex/gabi_router.json",
+    ".pronto/verification/index.json",
     ".say.json",
     ".vscode/tasks.json",
     "bayt.cue",

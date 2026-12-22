@@ -3,7 +3,7 @@ FROM gabis-router-generate AS build
 ARG BAYT_DIR
 WORKDIR /monorepo
 WORKDIR ./${BAYT_DIR}
-COPY --parents --exclude=.pronto/proto-baseline.json --exclude=mise.host.lock --exclude=.mise.host.toml --exclude=.pronto/live/** --exclude=mise.local.lock --exclude=**/node_modules/** --exclude=.task/** --exclude=tests/** ** .bayt/checks.yaml ./
+COPY --parents --exclude=.certs/** --exclude=.pronto/proto-baseline.json --exclude=mise.host.lock --exclude=.mise.host.toml --exclude=.pronto/live/** --exclude=mise.local.lock --exclude=**/node_modules/** --exclude=.task/** --exclude=tests/** ** .bayt/checks.yaml ./
 RUN ["nu", "-c", "mise x -- ^nu -I (^mise where github:bonisoft3/sayt | str trim) -c 'use task-leaf.nu; task-leaf build'"]
 COPY .bayt/Taskfile.yml .bayt/Taskfile.bayt.yml .bayt/Taskfile.build.yaml .bayt/bayt.build.json ./.bayt/
 
@@ -11,14 +11,16 @@ FROM busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735
 ARG BAYT_DIR
 WORKDIR /monorepo
 WORKDIR ./${BAYT_DIR}
-COPY --parents --exclude=.pronto/proto-baseline.json --exclude=mise.host.lock --exclude=.mise.host.toml --exclude=.pronto/live/** --exclude=mise.local.lock --exclude=**/node_modules/** --exclude=.task/** --exclude=tests/** ** .bayt/checks.yaml ./
+COPY --parents --exclude=.certs/** --exclude=.pronto/proto-baseline.json --exclude=mise.host.lock --exclude=.mise.host.toml --exclude=.pronto/live/** --exclude=mise.local.lock --exclude=**/node_modules/** --exclude=.task/** --exclude=tests/** ** .bayt/checks.yaml ./
 ARG SOURCE_DATE_EPOCH
 ARG BAYT_CLAMP=1
 RUN if [ "${BAYT_CLAMP:-1}" != 0 ]; then { w=$(pwd); mkdir -p /.bayt-clamp && find "$w" -exec getfattr -dh {} + > /.bayt-clamp/x && if [ ! -s /.bayt-clamp/x ]; then cd / && cp -a "$w" /.bayt-clamp/w && rm -rf "$w" && mv /.bayt-clamp/w "$w"; fi && rm -rf /.bayt-clamp; } && find /monorepo/${BAYT_DIR} -exec touch -hd @${SOURCE_DATE_EPOCH:-0} {} + && { d=$(dirname /monorepo/${BAYT_DIR}); while [ "$d" != / ]; do touch -hd @${SOURCE_DATE_EPOCH:-0} "$d" || exit; d=$(dirname "$d"); done; }; fi
+USER 65534:65534
 FROM scratch AS build_srcs
 COPY --from=build_ctxs /monorepo /monorepo
 COPY --from=gabis-router-generate_srcs /monorepo /monorepo
 COPY --from=gabis-router-setup_srcs /monorepo /monorepo
+USER 65534:65534
 
 FROM busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735893292223 AS build_bayt_ctxs
 ARG BAYT_DIR
@@ -28,7 +30,9 @@ COPY --parents .bayt/compose.build.yaml .bayt/Dockerfile.build .bayt/bayt.build.
 ARG SOURCE_DATE_EPOCH
 ARG BAYT_CLAMP=1
 RUN if [ "${BAYT_CLAMP:-1}" != 0 ]; then { w=$(pwd); mkdir -p /.bayt-clamp && find "$w" -exec getfattr -dh {} + > /.bayt-clamp/x && if [ ! -s /.bayt-clamp/x ]; then cd / && cp -a "$w" /.bayt-clamp/w && rm -rf "$w" && mv /.bayt-clamp/w "$w"; fi && rm -rf /.bayt-clamp; } && find /monorepo/${BAYT_DIR} -exec touch -hd @${SOURCE_DATE_EPOCH:-0} {} + && { d=$(dirname /monorepo/${BAYT_DIR}); while [ "$d" != / ]; do touch -hd @${SOURCE_DATE_EPOCH:-0} "$d" || exit; d=$(dirname "$d"); done; }; fi
+USER 65534:65534
 FROM scratch AS build_bayt
 COPY --from=build_bayt_ctxs /monorepo /monorepo
 COPY --from=gabis-router-generate_bayt /monorepo /monorepo
 COPY --from=gabis-router-setup_bayt /monorepo /monorepo
+USER 65534:65534

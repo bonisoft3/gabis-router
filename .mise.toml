@@ -16,11 +16,11 @@ slsa = false
 
 [tools]
 'github:FiloSottile/mkcert' = 'v1.4.4'
-'github:bonisoft3/bayt' = '0.82.0'
-'github:bonisoft3/mecha' = '0.61.0'
-'github:bonisoft3/omnishell' = '0.61.0'
-'github:bonisoft3/pronto' = '1.46.0'
-'github:bonisoft3/sayt' = '0.52.1'
+'github:bonisoft3/bayt' = '0.89.0'
+'github:bonisoft3/mecha' = '0.74.0'
+'github:bonisoft3/omnishell' = '0.74.0'
+'github:bonisoft3/pronto' = '1.58.0'
+'github:bonisoft3/sayt' = '0.55.0'
 'github:bufbuild/buf' = '1.74.0'
 'github:caddyserver/caddy' = '2.11.7'
 'github:cue-lang/cue' = '0.18.0'
@@ -30,6 +30,10 @@ slsa = false
 'github:redpanda-data/connect' = '4.114.0'
 'github:sbdchd/squawk' = '2.66.0'
 'github:terrastruct/d2' = 'v0.9.0'
+
+[tools.'github:Z3Prover/z3']
+matching_regex = '^z3-.*\.zip$'
+version = 'z3-4.15.4'
 
 [tools.'http:duckdb']
 version = '1.5.6'

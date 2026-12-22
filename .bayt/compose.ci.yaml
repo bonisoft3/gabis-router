@@ -49,7 +49,7 @@ services:
         gabis-router-caddy_srcs: service:gabis-router-caddy_srcs
         gabis-router-served-source_srcs: service:gabis-router-served-source_srcs
         bayt: >-
-          ${BAYT_RUNTIME:-docker-image://bonitao/bayt-runtime:1.7.0@sha256:1b79d641cfd960fd5a078a621e7d9c163c1dc0c44ebab3b9a37d75afcd76b9f8}
+          ${BAYT_RUNTIME:-docker-image://bonitao/bayt-runtime:1.12.0@sha256:63c57059f211c7a7fbfc2991123fed86db8ffcc842e000ab845897387c10f6b3}
         workspaceroot-pronto-sources_srcs: >-
           ${MONOREPO_COMPOSE_MODE:-docker-image://busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735893292223}${MONOREPO_COMPOSE_MODE:+:workspaceroot-pronto-sources_srcs}
         libraries_mecha-database-image_bayt: >-
@@ -129,6 +129,17 @@ services:
           docker/dockerfile:1.27@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
         MONOREPO_COMPOSE_MODE: ${MONOREPO_COMPOSE_MODE:-}
         BAYT_RUNTIME: ${BAYT_RUNTIME:-}
+      x-bake:
+        cache-from:
+        - >-
+          type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:gabis-router-bake-cache-v1-${CACHE_SCOPE:-unscoped}-ci
+        - >-
+          type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:gabis-router-bake-cache-v1-${CACHE_SCOPE_FALLBACK:-unscoped}-ci
+        cache-to:
+        - >-
+          type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:gabis-router-bake-cache-v1-${CACHE_SCOPE:-unscoped}-ci,mode=min,image-manifest=true,oci-mediatypes=true,compression=zstd,compression-level=3
+        output:
+        - type=${BAYT_COMPOSE_OUTPUT:-docker}
     image: bayt-gabis-router-ci:${BAYT_IMAGE_TAG:-${COMPOSE_PROJECT_NAME}}
     secrets:
     - docker_host
@@ -160,6 +171,15 @@ services:
         BAYT_DIR: ${MONOREPO_COMPOSE_MODE:+apps/gabis-router}
         BUILDKIT_SYNTAX: >-
           docker/dockerfile:1.27@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+      x-bake:
+        cache-from:
+        - >-
+          type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:gabis-router-bake-cache-v1-${CACHE_SCOPE:-unscoped}-gabis-router-ci_srcs
+        - >-
+          type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:gabis-router-bake-cache-v1-${CACHE_SCOPE_FALLBACK:-unscoped}-gabis-router-ci_srcs
+        cache-to:
+        - >-
+          type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:gabis-router-bake-cache-v1-${CACHE_SCOPE:-unscoped}-gabis-router-ci_srcs,mode=max,image-manifest=true,oci-mediatypes=true,compression=zstd,compression-level=3
     image: bayt-gabis-router-ci_srcs:latest
     scale: 0
   gabis-router-ci_bayt:
@@ -176,5 +196,14 @@ services:
         BAYT_DIR: ${MONOREPO_COMPOSE_MODE:+apps/gabis-router}
         BUILDKIT_SYNTAX: >-
           docker/dockerfile:1.27@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+      x-bake:
+        cache-from:
+        - >-
+          type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:gabis-router-bake-cache-v1-${CACHE_SCOPE:-unscoped}-gabis-router-ci_bayt
+        - >-
+          type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:gabis-router-bake-cache-v1-${CACHE_SCOPE_FALLBACK:-unscoped}-gabis-router-ci_bayt
+        cache-to:
+        - >-
+          type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:gabis-router-bake-cache-v1-${CACHE_SCOPE:-unscoped}-gabis-router-ci_bayt,mode=max,image-manifest=true,oci-mediatypes=true,compression=zstd,compression-level=3
     image: bayt-gabis-router-ci_bayt:latest
     scale: 0

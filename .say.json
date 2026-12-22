@@ -7,7 +7,7 @@
           "cmds": [
             {
               "use": "./bayt-task.nu",
-              "do": "bayt-task integrate-action --generate"
+              "do": "def --wrapped run-integration [...args] { if '--no-cache' in $args { $env.BAYT_CACHE_ENABLED = 'false' }; if ($env.BATTERY_SEED? | is-empty) and ($env.GITHUB_SHA? | is-not-empty) { $env.BATTERY_SEED = $env.GITHUB_SHA }; bayt-task integrate-action --generate ...$args }; run-integration"
             }
           ]
         },
@@ -17,7 +17,7 @@
           "cmds": [
             {
               "use": "./bayt-task.nu",
-              "do": "def --wrapped host-verb [...args] { if (\"--watch\" in $args) or (\"-w\" in $args) { error make {msg: \"Native watch is disabled; use sayt launch --watch for Docker\"} }; with-env { MISE_ENV: 'host' } { ^mise install; bayt-task integrate --generate ...$args } }; host-verb"
+              "do": "def --wrapped host-verb [...args] { if (\"--watch\" in $args) or (\"-w\" in $args) { error make {msg: \"Native watch is disabled; use sayt launch --watch for Docker\"} }; if '--no-cache' in $args { $env.BAYT_CACHE_ENABLED = 'false' }; if ($env.BATTERY_SEED? | is-empty) and ($env.GITHUB_SHA? | is-not-empty) { $env.BATTERY_SEED = $env.GITHUB_SHA }; with-env { MISE_ENV: 'host' } { ^mise install; bayt-task integrate --generate ...$args } }; host-verb"
             }
           ]
         },
@@ -149,7 +149,7 @@
       }
     },
     "self": {
-      "version": "v0.52.1"
+      "version": "v0.55.0"
     },
     "doctor": {
       "do": "use tools.nu [run-mise]; run-mise exec -- cue version; run-mise exec -- deno --version; run-mise where github:bonisoft3/pronto"
@@ -194,19 +194,28 @@
     "setup": {
       "rulemap": {
         "builtin": {
+          "priority": -1,
+          "stop": false,
           "cmds": [
             {
               "do": "setup",
               "use": "./setup.nu"
-            },
+            }
+          ]
+        },
+        "machine-test-dependencies": {
+          "priority": 2,
+          "cmds": [
             {
-              "do": "mkdir .certs"
-            },
+              "do": "use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); let mecha = (run-mise where github:bonisoft3/mecha | str trim); run-mise exec -- nu ($mecha | path join packages machine-test prepare.nu) $pronto (run-mise where github:bonisoft3/omnishell | str trim) $mecha"
+            }
+          ]
+        },
+        "omnishell-bundle": {
+          "priority": 1,
+          "cmds": [
             {
-              "do": "mise exec -- mkcert -cert-file .certs/localhost.pem -key-file .certs/localhost-key.pem localhost 127.0.0.1 ::1"
-            },
-            {
-              "do": "print 'the browser trusts this certificate only once you run: mise exec -- mkcert -install'"
+              "do": "use tools.nu [run-mise]; def --wrapped omnishell-bundle [...args] { let omnishell = (if ($env.OMNISHELL_DIR? | default '') != '' { $env.OMNISHELL_DIR } else { (run-mise where github:bonisoft3/omnishell | str trim) }); if (run-mise env --json | from json | get -o MONOREPO_COMPOSE_MODE | default '') != '' { run-mise tool-stub ((run-mise where github:bonisoft3/sayt | str trim) | path join task.toml) -t ($omnishell | path join .bayt Taskfile.yml) bayt:bundle } else if not ($omnishell | path join interpreter vendor mecha-client.js | path exists) { error make {msg: $\"($omnishell) carries no interpreter/vendor/mecha-client.js, the terminal's data-plane bundle an omnishell release ships\"} } }; omnishell-bundle"
             }
           ]
         }
@@ -231,7 +240,7 @@
           "platform": "cloudflare",
           "cmds": [
             {
-              "do": "use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run -A --config ($pronto | path join deno.json) ($pronto | path join verify verify.ts) . --platform cloudflare --mecha (run-mise where github:bonisoft3/mecha | str trim) ...(if ('SAY_VERIFY_ARGS_DOMAIN' in $env) { [$'--default-domain=($env.SAY_VERIFY_ARGS_DOMAIN)'] } else { [\"--default-domain=gabis-router.bonisoft3.com\"] }) ...(if ('SAY_VERIFY_ARGS_NAME' in $env) { [$'--name=($env.SAY_VERIFY_ARGS_NAME)'] } else { [\"--name=gabis-router\"] }) ...(if ('PRONTO_DEPLOYMENT' in $env) { [$'--deployment=($env.PRONTO_DEPLOYMENT)'] } else { [] }) ...(if ($env.SAY_VERIFY_ARGS_TARGET? | is-empty) { [] } else { ['--target', $env.SAY_VERIFY_ARGS_TARGET] }) ...(if ($env.SAY_VERIFY_ARGS_TIER? | is-empty) { [] } else { ['--tier', $env.SAY_VERIFY_ARGS_TIER] }) ...(if ($env.SAY_VERIFY_ARGS_HEADLESS? | is-empty) { [] } else { ['--headless', $env.SAY_VERIFY_ARGS_HEADLESS] }) ...(if ($env.SAY_VERIFY_ARGS_SESSION? | is-empty) { [] } else { ['--session', $env.SAY_VERIFY_ARGS_SESSION] })"
+              "do": "use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run -A --config ($pronto | path join deno.json) ($pronto | path join verify verify.ts) . --platform cloudflare --mecha (run-mise where github:bonisoft3/mecha | str trim) ...(if ('SAY_VERIFY_ARGS_DOMAIN' in $env) { [$'--default-domain=($env.SAY_VERIFY_ARGS_DOMAIN)'] } else { [\"--default-domain=gabis-router.bonisoft3.com\"] }) ...(if ('SAY_VERIFY_ARGS_NAME' in $env) { [$'--name=($env.SAY_VERIFY_ARGS_NAME)'] } else { [\"--name=gabis-router\"] }) ...(if ('PRONTO_DEPLOYMENT' in $env) { [$'--deployment=($env.PRONTO_DEPLOYMENT)'] } else { [] }) ...(if ($env.SAY_VERIFY_ARGS_TARGET? | is-empty) { [] } else { ['--target', $env.SAY_VERIFY_ARGS_TARGET] }) ...(if ($env.SAY_VERIFY_ARGS_TIER? | is-empty) { [] } else { ['--tier', $env.SAY_VERIFY_ARGS_TIER] }) ...(if ($env.SAY_VERIFY_ARGS_HEADLESS? | is-empty) { [] } else { ['--headless', $env.SAY_VERIFY_ARGS_HEADLESS] }) ...(if ($env.SAY_VERIFY_ARGS_SESSION? | is-empty) { [] } else { ['--session', $env.SAY_VERIFY_ARGS_SESSION] }) ...(if ($env.SAY_VERIFY_ARGS_STORAGE_STATE? | is-empty) { [] } else { ['--storage-state', $env.SAY_VERIFY_ARGS_STORAGE_STATE] })"
             }
           ]
         },
@@ -239,7 +248,7 @@
           "platform": "cloudflare",
           "cmds": [
             {
-              "do": "load-env {\"PRONTO_DEPLOYMENT\":\"cloudflare\",\"SAY_VERIFY_ARGS_NAME\":\"gabis-router\"}; use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run -A --config ($pronto | path join deno.json) ($pronto | path join verify verify.ts) . --platform cloudflare --mecha (run-mise where github:bonisoft3/mecha | str trim) ...(if ('SAY_VERIFY_ARGS_DOMAIN' in $env) { [$'--default-domain=($env.SAY_VERIFY_ARGS_DOMAIN)'] } else { [\"--default-domain=gabis-router.bonisoft3.com\"] }) ...(if ('SAY_VERIFY_ARGS_NAME' in $env) { [$'--name=($env.SAY_VERIFY_ARGS_NAME)'] } else { [\"--name=gabis-router\"] }) ...(if ('PRONTO_DEPLOYMENT' in $env) { [$'--deployment=($env.PRONTO_DEPLOYMENT)'] } else { [] }) ...(if ($env.SAY_VERIFY_ARGS_TARGET? | is-empty) { [] } else { ['--target', $env.SAY_VERIFY_ARGS_TARGET] }) ...(if ($env.SAY_VERIFY_ARGS_TIER? | is-empty) { [] } else { ['--tier', $env.SAY_VERIFY_ARGS_TIER] }) ...(if ($env.SAY_VERIFY_ARGS_HEADLESS? | is-empty) { [] } else { ['--headless', $env.SAY_VERIFY_ARGS_HEADLESS] }) ...(if ($env.SAY_VERIFY_ARGS_SESSION? | is-empty) { [] } else { ['--session', $env.SAY_VERIFY_ARGS_SESSION] })"
+              "do": "load-env {\"PRONTO_DEPLOYMENT\":\"cloudflare\",\"SAY_VERIFY_ARGS_NAME\":\"gabis-router\"}; use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run -A --config ($pronto | path join deno.json) ($pronto | path join verify verify.ts) . --platform cloudflare --mecha (run-mise where github:bonisoft3/mecha | str trim) ...(if ('SAY_VERIFY_ARGS_DOMAIN' in $env) { [$'--default-domain=($env.SAY_VERIFY_ARGS_DOMAIN)'] } else { [\"--default-domain=gabis-router.bonisoft3.com\"] }) ...(if ('SAY_VERIFY_ARGS_NAME' in $env) { [$'--name=($env.SAY_VERIFY_ARGS_NAME)'] } else { [\"--name=gabis-router\"] }) ...(if ('PRONTO_DEPLOYMENT' in $env) { [$'--deployment=($env.PRONTO_DEPLOYMENT)'] } else { [] }) ...(if ($env.SAY_VERIFY_ARGS_TARGET? | is-empty) { [] } else { ['--target', $env.SAY_VERIFY_ARGS_TARGET] }) ...(if ($env.SAY_VERIFY_ARGS_TIER? | is-empty) { [] } else { ['--tier', $env.SAY_VERIFY_ARGS_TIER] }) ...(if ($env.SAY_VERIFY_ARGS_HEADLESS? | is-empty) { [] } else { ['--headless', $env.SAY_VERIFY_ARGS_HEADLESS] }) ...(if ($env.SAY_VERIFY_ARGS_SESSION? | is-empty) { [] } else { ['--session', $env.SAY_VERIFY_ARGS_SESSION] }) ...(if ($env.SAY_VERIFY_ARGS_STORAGE_STATE? | is-empty) { [] } else { ['--storage-state', $env.SAY_VERIFY_ARGS_STORAGE_STATE] })"
             }
           ],
           "priority": -1,

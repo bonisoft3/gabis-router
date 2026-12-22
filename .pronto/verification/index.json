@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "kind": "cortex",
+      "name": "gabi_router",
+      "path": ".pronto/verification/cortex/gabi_router.json"
+    },
+    {
+      "kind": "screen",
+      "name": "router",
+      "path": ".pronto/shell/routes/router.json"
+    }
+  ]
+}
